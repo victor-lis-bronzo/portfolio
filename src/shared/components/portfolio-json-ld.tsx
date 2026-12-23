@@ -33,7 +33,10 @@ export function PortfolioJsonLd() {
 	return (
 		<script
 			type="application/ld+json"
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD needs raw script content; it is built from static data and `<` is escaped
+			dangerouslySetInnerHTML={{
+				__html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+			}}
 		/>
 	);
 }

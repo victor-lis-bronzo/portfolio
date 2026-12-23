@@ -48,11 +48,12 @@ const ALL_IDS: SceneWaypointId[] = [
 	"ETEC_STAGE",
 	"ECOPLAY_ARCADE",
 	"IFSP_BOARD",
+	"EVENTS_BOARD",
 ];
 
 describe("SCENE_WAYPOINTS", () => {
-	it("has exactly 8 entries", () => {
-		expect(SCENE_WAYPOINTS).toHaveLength(8);
+	it("has exactly 9 entries", () => {
+		expect(SCENE_WAYPOINTS).toHaveLength(9);
 	});
 
 	it("contains every SceneWaypointId exactly once", () => {
