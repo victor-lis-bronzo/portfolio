@@ -1,10 +1,10 @@
 "use client";
 
-import { TECH_EVENTS } from "../data";
-import { EventBadge } from "./event-badge";
-import { useEventsStore } from "../state/events-store";
 import { AnimatePresence, motion } from "framer-motion";
 import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import { TECH_EVENTS } from "../data";
+import { useEventsStore } from "../state/events-store";
+import { EventBadge } from "./event-badge";
 
 export function EventsModal() {
 	const ui = useUiStrings();
@@ -20,7 +20,8 @@ export function EventsModal() {
 					exit={{ opacity: 0 }}
 					className="fixed inset-0 z-50 flex flex-col bg-slate-900/95 backdrop-blur-md items-center justify-start pointer-events-auto overflow-y-auto"
 					style={{
-						backgroundImage: "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)",
+						backgroundImage:
+							"radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)",
 						backgroundSize: "24px 24px",
 					}}
 				>

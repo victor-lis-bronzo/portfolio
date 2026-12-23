@@ -2,8 +2,8 @@
 
 import { useStorytellerStore } from "@/core/state/storyteller-store";
 import { useSceneFocusStore } from "@/features/scene-3d";
-import { useEventsStore } from "../state/events-store";
 import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import { useEventsStore } from "../state/events-store";
 
 export function EventsLauncher() {
 	const ui = useUiStrings();
