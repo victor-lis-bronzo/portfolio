@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { Html, useCursor } from "@react-three/drei";
-import { useEventsStore } from "@/features/events/state/events-store";
+import type { ThreeEvent } from "@react-three/fiber";
+import { useState } from "react";
 import { useStorytellerStore } from "@/core/state/storyteller-store";
-import { useSceneFocusStore } from "@/features/scene-3d";
-import { TECH_EVENTS } from "@/features/events/data";
 import { EventBadge } from "@/features/events/components/event-badge";
+import { TECH_EVENTS } from "@/features/events/data";
+import { useEventsStore } from "@/features/events/state/events-store";
+import { useSceneFocusStore } from "@/features/scene-3d";
 import { useUiStrings } from "@/shared/i18n/use-ui-strings";
 
 // Board matches size constraints mapped in scene planner.
@@ -21,7 +22,7 @@ export function VoxelEventsBoard() {
 	const ui = useUiStrings();
 	const openModal = useEventsStore((state) => state.open);
 	const [hovered, setHovered] = useState(false);
-	
+
 	useCursor(hovered);
 
 	const handleClick = () => {
@@ -30,19 +31,20 @@ export function VoxelEventsBoard() {
 		openModal();
 	};
 
-	const handlePointerOver = (e: any) => {
+	const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
 		e.stopPropagation();
 		setHovered(true);
 	};
 
-	const handlePointerOut = (e: any) => {
+	const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
 		e.stopPropagation();
 		setHovered(false);
 	};
 
 	return (
-		<group 
-			position={EVENTS_BOARD_ORIGIN} 
+		// biome-ignore lint/a11y/noStaticElementInteractions: <group> is a Three.js object, not a DOM element, so it takes no role
+		<group
+			position={EVENTS_BOARD_ORIGIN}
 			rotation={EVENTS_BOARD_ROTATION}
 			onClick={handleClick}
 			onPointerOver={handlePointerOver}
@@ -51,13 +53,21 @@ export function VoxelEventsBoard() {
 			{/* Wooden Frame */}
 			<mesh position={[0, 0, 0]}>
 				<boxGeometry args={[3.2, 2.0, 0.1]} />
-				<meshStandardMaterial color={WOOD_FRAME} roughness={0.8} emissive={hovered ? "#3a2515" : "#000000"} />
+				<meshStandardMaterial
+					color={WOOD_FRAME}
+					roughness={0.8}
+					emissive={hovered ? "#3a2515" : "#000000"}
+				/>
 			</mesh>
 
 			{/* Backing/Cork */}
 			<mesh position={[0, 0, 0.05]}>
 				<boxGeometry args={[3.0, 1.8, 0.02]} />
-				<meshStandardMaterial color={CORK_BOARD} roughness={0.9} emissive={hovered ? "#2c1e16" : "#000000"} />
+				<meshStandardMaterial
+					color={CORK_BOARD}
+					roughness={0.9}
+					emissive={hovered ? "#2c1e16" : "#000000"}
+				/>
 			</mesh>
 
 			{/* Teaser Overlay */}
@@ -74,7 +84,7 @@ export function VoxelEventsBoard() {
 					<h2 className="text-4xl text-white font-bold mb-6 text-center">
 						{ui.eventsBoardTitle}
 					</h2>
-					
+
 					{/* Render only first 3 events */}
 					<div className="grid grid-cols-3 gap-6 opacity-90">
 						{TECH_EVENTS.slice(0, 3).map((event) => (

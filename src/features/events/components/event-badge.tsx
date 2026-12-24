@@ -2,9 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import type { TechEvent } from "../data";
-import { useUiStrings } from "@/shared/i18n/use-ui-strings";
 import { useLocalized } from "@/shared/i18n/use-localized";
+import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import type { TechEvent } from "../data";
+
+const BARCODE_BARS = Array.from({ length: 12 }, (_, i) => `barcode-${i}`);
 
 interface EventBadgeProps {
 	event: TechEvent;
@@ -20,7 +22,7 @@ export function EventBadge({ event }: EventBadgeProps) {
 		<>
 			{/* The Badge (Lanyard style) */}
 			<motion.div
-				layoutId={"badge-" + event.id}
+				layoutId={`badge-${event.id}`}
 				onClick={() => setIsOpen(true)}
 				whileHover={{ scale: 1.05, y: -5, rotateZ: (Math.random() - 0.5) * 4 }}
 				whileTap={{ scale: 0.95 }}
@@ -45,9 +47,9 @@ export function EventBadge({ event }: EventBadgeProps) {
 
 					{/* Barcode / Footer */}
 					<div className="h-8 shrink-0 flex items-center justify-center opacity-30 gap-[1px]">
-						{[...Array(12)].map((_, i) => (
+						{BARCODE_BARS.map((bar) => (
 							<div
-								key={"barcode-" + i}
+								key={bar}
 								className="bg-slate-900 h-4"
 								style={{ width: Math.random() > 0.5 ? "2px" : "1px" }}
 							/>
@@ -67,7 +69,7 @@ export function EventBadge({ event }: EventBadgeProps) {
 						onClick={() => setIsOpen(false)}
 					>
 						<motion.div
-							layoutId={"badge-" + event.id}
+							layoutId={`badge-${event.id}`}
 							className="bg-slate-100 rounded-xl p-8 max-w-md w-full shadow-2xl flex flex-col gap-4 border-t-8 border-indigo-600"
 							onClick={(e) => e.stopPropagation()}
 						>

@@ -63,9 +63,11 @@ export const SCENE_WAYPOINTS: SceneWaypoint[] = [
 		label: { en: "IFSP & Research", pt: "IFSP & Pesquisa" },
 	},
 	{
+		// The board hangs on the left wall (x = -7.8). The target sits just in
+		// front of it, on the same line of sight, so it stays inside the room.
 		id: "EVENTS_BOARD",
-		position: { x: 0, y: 4.8, z: 4.0 },
-		target: { x: -7.8, y: 1.8, z: 4.0 },
+		position: { x: 0, y: 4.8, z: 4.4 },
+		target: { x: -7.4, y: 1.95, z: 4.0 },
 		zoom: 100,
 		label: { en: "Tech Events", pt: "Eventos Tech" },
 	},
