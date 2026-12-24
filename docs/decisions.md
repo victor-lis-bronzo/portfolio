@@ -55,6 +55,9 @@ não inventados a partir dos títulos).
 `https://victorlisbronzo.dev` (placeholder) para `https://victorlisbronzo.me`, domínio
 confirmado pelo usuário (já usado no GitHub, LinkedIn e no deploy do Git Assets).
 
+**Atualização (12/2026):** o domínio foi desativado. `SITE_URL` agora vem de
+`NEXT_PUBLIC_SITE_URL`, com `http://localhost:3000` como padrão local.
+
 ## CRLF generalizado após `git stash`/`git stash pop`
 
 **Decisão:** rodado `pnpm exec biome format --write src` para normalizar todo `src/`

@@ -33,8 +33,14 @@ describe("buildSystemPrompt", () => {
 		);
 		// Projects and articles.
 		expect(prompt).toContain("Git Assets");
-		expect(prompt).toContain("https://gitassets.victorlisbronzo.me");
+		expect(prompt).toContain("https://github.com/victor-lis-bronzo/gitassets");
 		expect(prompt).toContain("The Dependency Inversion Principle");
+	});
+
+	it("does not give visitors the retired domain", () => {
+		for (const locale of ["en", "pt"] as const) {
+			expect(buildSystemPrompt(locale)).not.toContain("victorlisbronzo.me");
+		}
 	});
 
 	it("serializes only the requested locale's copy", () => {

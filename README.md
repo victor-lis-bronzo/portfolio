@@ -1,48 +1,46 @@
 # Portfolio
 
-Portfólio pessoal em Next.js com dois modos de apresentação: uma experiência 3D imersiva (React Three Fiber, com um assistente narrador "storyteller") e uma visão estática para recrutadores, otimizada para SEO/ATS.
+| Immersive mode | Recruiter view |
+| --- | --- |
+| ![A 3D studio with desks, boards and a 3D printer, and the narrator telling the story below](docs/immersive-mode.png) | ![A plain page with name, summary and skills](docs/recruiter-view.png) |
 
-## Arquitetura
+My personal portfolio, in two versions of the same content. The immersive mode is a 3D studio where a narrator tells my story in chapters. The recruiter view is a simple page, easy to scan and good for search engines and résumé (ATS) software. Both are in English and Portuguese.
 
-Aplicação Next.js única (App Router) organizada em Clean Architecture, com separação estrita entre domínio, features e apresentação:
+There is no public demo at the moment. To see it, run it on your computer.
 
-- **`src/core/`** — domínio puro, sem dependência de React/Next.js/WebGL: entidades (`Project`, `Skill`, `Article`, `StoryScript`, `StoryTimeline`), dados estáticos do perfil, interfaces (`ICameraController`, `IWhiteboardDriver`, `IDialogController`) e stores Zustand puros.
-- **`src/features/`** — capacidades verticais isoladas: `recruiter` (view para recrutadores), `scene-3d` (cena 3D voxel com React Three Fiber), `whiteboard` (canvas desenhado com Rough.js), `storyteller` (orquestração do mascote narrador), `events` e `whiteboard-assistant` (chat com IA).
-- **`src/shared/`** — componentes de UI (shadcn), hooks e utilitários reutilizáveis.
-- **`src/app/`** — rotas do Next.js (`/`, `/recruiter`, `sitemap.ts`, `robots.ts`, `api/chat/route.ts`).
+## Running it
 
-Mais detalhes de decisões arquiteturais em `docs/architecture.md` e `docs/decisions.md`.
-
-## Pré-requisitos
-
-- Node.js (compatível com Next.js 16 / React 19)
-- pnpm 11.18.0
-
-## Variáveis de ambiente
-
-Definidas em `.env.example`:
-
-```
-GROQ_API_KEY          # obrigatória apenas para o assistente do whiteboard (/api/chat)
-GROQ_MODEL            # opcional, sobrescreve o modelo padrão (openai/gpt-oss-20b)
-NEXT_PUBLIC_SITE_URL  # opcional, origem canônica do site (padrão: https://victorlisbronzo.me)
-```
-
-## Instalação e execução
+You need Node.js 20.9 or newer and pnpm 11.18.0.
 
 ```bash
 pnpm install
-
-pnpm dev      # inicia o servidor de desenvolvimento (Turbopack)
-pnpm build    # build de produção
-pnpm start    # inicia o servidor de produção
-pnpm lint     # lint com Biome
-pnpm format   # formata o código com Biome
+pnpm dev      # http://localhost:3000
 ```
 
-## Testes
+It runs without any configuration, except for the chat assistant. To change the settings, copy `.env.example` to `.env.local`:
+
+| Variable | Use |
+| --- | --- |
+| `GROQ_API_KEY` | Needed only by the chat assistant |
+| `GROQ_MODEL` | Optional: another Groq model |
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, for the sitemap and metadata. Set it before building for production; the default is `http://localhost:3000` |
+
+Other commands:
 
 ```bash
-pnpm test        # roda os testes com Vitest
-pnpm test:watch  # roda os testes em modo watch
+pnpm build && pnpm start   # production build
+pnpm test                  # tests (Vitest)
+pnpm lint                  # Biome
+pnpm format                # Biome, fixing the format
 ```
+
+## How it is organized
+
+A single Next.js application (App Router). The content and the rules do not depend on React or on the 3D scene, so both modes read the same data.
+
+- `src/core/`: projects, skills, articles and the story, plus the interfaces and the state (Zustand). No React, Next.js or WebGL.
+- `src/features/`: one folder per feature, such as `scene-3d` (React Three Fiber), `recruiter`, `storyteller`, `whiteboard` (drawn with Rough.js), `events` and `whiteboard-assistant` (AI chat).
+- `src/shared/`: interface components, hooks and utilities.
+- `src/app/`: the routes, `/` and `/recruiter`, and the chat API.
+
+The reasons behind the design are in [`docs/architecture.md`](docs/architecture.md) and [`docs/decisions.md`](docs/decisions.md), in Portuguese.

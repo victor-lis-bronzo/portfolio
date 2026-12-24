@@ -22,7 +22,6 @@ export const projects: Project[] = [
 		},
 		stack: ["Next.js", "TypeScript", "Prisma", "Turborepo", "pnpm workspaces"],
 		role: { en: "Author and maintainer", pt: "Autor e mantenedor" },
-		href: "https://gitassets.victorlisbronzo.me",
 		repoHref: "https://github.com/victor-lis-bronzo/gitassets",
 		highlighted: true,
 	},
