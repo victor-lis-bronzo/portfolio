@@ -4,6 +4,12 @@ import { HTML_LANG, type Page, ROUTES } from "@/shared/i18n/routes";
 import type { Locale, Localized } from "@/shared/i18n/types";
 import { SITE_URL } from "@/shared/lib/site-config";
 
+/**
+ * Prova ao Google Search Console que o site é seu. Não é segredo, e tem de
+ * continuar aqui: sem ela, o Google retira a verificação.
+ */
+const GOOGLE_SITE_VERIFICATION = "O6-wVoa3s_FoOMzJjFE9McizepCTS0bzXqReddaGsyE";
+
 export const TITLES: Record<Page, Localized> = {
 	home: {
 		en: `${profile.name} | ${profile.role.en}`,
@@ -67,7 +73,6 @@ export function pageMetadata(page: Page, locale: Locale): Metadata {
 			alternateLocale: locale === "pt" ? "en_US" : "pt_BR",
 		},
 		twitter: { card: "summary_large_image" },
-		// O código que o Google Search Console pede para provar que o site é seu.
-		verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+		verification: { google: GOOGLE_SITE_VERIFICATION },
 	};
 }

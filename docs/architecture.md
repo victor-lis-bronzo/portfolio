@@ -42,7 +42,7 @@ Mostra tudo do museu em uma página comum: história, projetos, artigos, posts e
 - **Endereços:** `shared/i18n/routes.ts` é a única lista de páginas. O sitemap, os links entre idiomas e os endereços canônicos saem dela.
 - **Dados estruturados:** `features/site/structured-data.ts` descreve a pessoa em schema.org, com o mesmo `@id` em todas as páginas, os perfis de `content/profile.ts` e os trabalhos. Só entra o que está visível no site.
 - **Data:** `updatedAt`, em `content/profile.ts`, vira o `lastmod` do sitemap.
-- **Search Console:** a variável `GOOGLE_SITE_VERIFICATION` põe no site o código de verificação do Google.
+- **Search Console:** o site prova ao Google que é seu pela tag em `features/site/metadata.ts` e pelo arquivo `public/google*.html`. Mantenha os dois.
 
 ## Idioma
 
