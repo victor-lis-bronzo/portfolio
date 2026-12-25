@@ -21,7 +21,7 @@ My portfolio is a 3D museum you walk through in the browser. Ten rooms tell my s
 
 ## Built with
 
-Next.js 16, React 19, TypeScript, Three.js, Tailwind CSS 4, Vitest and Biome. GitHub Actions runs lint, tests and build on every pull request, and the site is hosted on Vercel.
+Next.js 16, React 19, TypeScript, Three.js, CSS Modules, Vitest and Biome. GitHub Actions runs lint, tests and build on every pull request, and the site is hosted on Vercel.
 
 ## How the code is organized
 

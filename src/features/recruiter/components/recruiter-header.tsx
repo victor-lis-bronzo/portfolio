@@ -1,28 +1,32 @@
 import { profile } from "@/core/data/profile";
-import { ROUTES } from "@/shared/i18n/routes";
-import type { Locale } from "@/shared/i18n/types";
+import { HTML_LANG, ROUTES } from "@/shared/i18n/routes";
+import { LOCALES, type Locale } from "@/shared/i18n/types";
 import { UI_STRINGS } from "@/shared/i18n/ui-strings";
-import { LocaleLinks } from "./locale-links";
+import styles from "../recruiter.module.css";
 
 export function RecruiterHeader({ locale }: { locale: Locale }) {
+	const ui = UI_STRINGS[locale];
 	return (
-		<header className="sticky top-0 z-40 h-(--app-header-height) border-b bg-background px-safe pt-safe">
-			<div className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-4">
-				<span className="min-w-0 truncate font-semibold text-sm sm:text-base">
-					{profile.name}
-				</span>
-				<div className="flex shrink-0 items-center gap-4">
-					{/* <a>, e não Link: o museu muda o endereço e o idioma da página por
-					    conta própria, e o "voltar" do navegador precisa recarregá-la. */}
+		<header className={styles.top}>
+			<strong>{profile.name}</strong>
+			{/* <a>, e não Link: o museu muda o endereço e o idioma da página por
+			    conta própria, e o "voltar" do navegador precisa recarregá-la. */}
+			<a href={ROUTES.home[locale]} className={styles.link}>
+				{ui.openMuseum}
+			</a>
+			{/* Cada idioma é uma página, então a troca é um link comum. */}
+			<nav aria-label={ui.localeToggleLabel}>
+				{LOCALES.map((option) => (
 					<a
-						href={ROUTES.home[locale]}
-						className="font-medium text-sm underline underline-offset-4"
+						key={option}
+						href={ROUTES.text[option]}
+						hrefLang={HTML_LANG[option]}
+						aria-current={option === locale ? "page" : undefined}
 					>
-						{UI_STRINGS[locale].openMuseum}
+						{option.toUpperCase()}
 					</a>
-					<LocaleLinks locale={locale} />
-				</div>
-			</div>
+				))}
+			</nav>
 		</header>
 	);
 }

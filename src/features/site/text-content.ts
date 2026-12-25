@@ -102,8 +102,10 @@ export function textStory(locale: Locale) {
 	return museum.rooms
 		.slice(1, -1)
 		.filter(({ gallery, object }) => !gallery && object?.kind !== "event-book")
-		.map(({ id, name, story, links = [] }) => ({
+		.map(({ id, name, item, frame = "task", story, links = [] }) => ({
 			id,
+			item,
+			frame,
 			title: name[locale],
 			paragraphs: story.map((paragraph) => paragraph[locale]),
 			links: links.map(({ label, href }) => ({
@@ -118,8 +120,9 @@ export function textEvents(locale: Locale) {
 	const events = room?.object?.kind === "event-book" ? room.object.events : [];
 	return {
 		intro: room?.story.map((paragraph) => paragraph[locale]) ?? [],
-		events: events.map(({ id, name, year, link }) => ({
+		events: events.map(({ id, name, year, photo, link }) => ({
 			id,
+			photo: photo && `/museum/${photo}`,
 			name: localName(name, locale),
 			year,
 			link,

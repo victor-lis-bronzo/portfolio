@@ -73,8 +73,8 @@ export function Museum({
 					theme: minecraft,
 					locale: localeRef.current,
 					fonts: {
-						text: css.getPropertyValue("--font-museum") || "sans-serif",
-						pixel: css.getPropertyValue("--font-museum-pixel") || "monospace",
+						text: css.getPropertyValue("--font-text") || "sans-serif",
+						pixel: css.getPropertyValue("--font-pixel") || "monospace",
 					},
 					assetUrl,
 					onVisibleChange: (visible) =>

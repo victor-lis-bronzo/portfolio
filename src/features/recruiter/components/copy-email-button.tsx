@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/shared/components/ui/button";
 import type { Locale } from "@/shared/i18n/types";
 import { UI_STRINGS } from "@/shared/i18n/ui-strings";
 
@@ -25,13 +24,11 @@ export function CopyEmailButton({ email, locale }: CopyEmailButtonProps) {
 	}
 
 	return (
-		<div className="inline-flex items-center gap-2">
-			<Button type="button" variant="outline" onClick={handleCopy}>
+		<>
+			<button type="button" onClick={handleCopy}>
 				{ui.copyEmail}
-			</Button>
-			<span role="status" aria-live="polite" className="text-sm">
-				{copied ? ui.emailCopied : ""}
-			</span>
-		</div>
+			</button>
+			<span role="status">{copied ? ui.emailCopied : ""}</span>
+		</>
 	);
 }

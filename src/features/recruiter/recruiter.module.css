@@ -1,0 +1,493 @@
+/*
+ * Uma sala do museu vista de lado: a parede de quartzo, o rodapé de carvalho
+ * descendo pela esquerda e o chão no fim. As texturas são as mesmas do 3D.
+ */
+.page {
+	--rail: clamp(16px, 3.2vw, 44px);
+	--gutter: clamp(16px, 4vw, 56px);
+	--top: 57px;
+	--shade: rgb(62 42 18 / 45%);
+	position: relative;
+	padding-left: calc(var(--rail) + env(safe-area-inset-left, 0px));
+	background:
+		#ece7e1 url("/museum/textures/quartz_block_bottom.png") 0 0 / 128px;
+	image-rendering: pixelated;
+}
+
+.page::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--rail) + env(safe-area-inset-left, 0px));
+	background: url("/museum/textures/stripped_oak_log.png") 0 0 / 64px;
+	box-shadow:
+		inset -4px 0 var(--shade),
+		4px 0 rgb(62 42 18 / 12%);
+}
+
+/* A textura fica em pixels; as fotos, não. */
+.page > *,
+.floor > * {
+	image-rendering: auto;
+}
+
+.page p {
+	max-width: 68ch;
+}
+
+.page h3 {
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.page .pixelated {
+	image-rendering: pixelated;
+}
+
+.soft {
+	color: var(--soft);
+}
+
+.link {
+	color: var(--red);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.link:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* A mesma barra do museu. */
+.top {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px 20px;
+	min-height: var(--top);
+	margin-left: calc(-1 * var(--rail) - env(safe-area-inset-left, 0px));
+	padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px
+		max(16px, env(safe-area-inset-left, 0px));
+	border-bottom: 1px solid var(--line);
+	background: var(--paper);
+}
+
+.top strong {
+	margin-right: auto;
+	font-size: 17px;
+	line-height: 1.2;
+}
+
+.top > a {
+	padding: 8px 0;
+	white-space: nowrap;
+}
+
+.top nav {
+	display: flex;
+}
+
+.top nav a {
+	display: grid;
+	place-items: center;
+	min-width: 40px;
+	min-height: 40px;
+	color: var(--soft);
+	text-decoration: none;
+}
+
+.top nav a[aria-current] {
+	color: var(--ink);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.wall {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 64px;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 48px var(--gutter) 80px;
+}
+
+.frame {
+	border: 8px solid;
+	border-color: #6b4a22 #4d3416 #3e2a12 #5c3f1b;
+	object-fit: cover;
+}
+
+.hero {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+}
+
+.hero .frame {
+	width: 112px;
+	aspect-ratio: 1;
+	border-width: 6px;
+}
+
+.hero h1 {
+	font-family: var(--font-pixel), monospace;
+	font-size: clamp(36px, 9vw, 76px);
+	line-height: 0.85;
+}
+
+.role {
+	margin-top: 8px;
+	font-size: clamp(16px, 2.4vw, 20px);
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.about {
+	display: grid;
+	grid-column: 1 / -1;
+	gap: 12px;
+}
+
+/* Os botões do museu. */
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.actions a,
+.actions button {
+	display: grid;
+	place-items: center;
+	min-height: 44px;
+	padding: 4px 16px;
+	border: 2px solid var(--wood);
+	background: var(--paper);
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.actions a:hover,
+.actions button:hover {
+	background: #e2dac8;
+}
+
+.actions .primary {
+	background: var(--wood);
+	color: #fff;
+}
+
+.actions .primary:hover {
+	background: #5c3f1b;
+}
+
+/* Um espaço do inventário. */
+.slot {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border: 3px solid;
+	border-color: #373737 #fff #fff #373737;
+	background: #8b8b8b;
+}
+
+.sections {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+	gap: 8px;
+}
+
+.sections a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.sections a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.sections a:hover .slot {
+	background: #a6a6a6;
+}
+
+.section {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	scroll-margin-top: calc(var(--top) + 24px);
+}
+
+.section h2 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: var(--font-pixel), monospace;
+	font-size: 44px;
+	line-height: 1;
+}
+
+/* O mural da recepção: molduras ligadas por redstone. */
+.career {
+	--emblem: 56px;
+	--wire: #6e120a;
+	display: grid;
+	gap: 20px;
+}
+
+.career li {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	line-height: 1.35;
+}
+
+.career li:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	top: var(--emblem);
+	bottom: -20px;
+	left: calc(var(--emblem) / 2 - 2px);
+	width: 4px;
+	background: var(--wire);
+}
+
+.emblem {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--emblem, 56px);
+	height: var(--emblem, 56px);
+	background-size: 100% 100%;
+	image-rendering: pixelated;
+}
+
+.story {
+	columns: 2 340px;
+	column-gap: 48px;
+	margin-top: 16px;
+}
+
+.story article {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+	padding-bottom: 32px;
+	break-inside: avoid;
+}
+
+.inventory {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+	gap: 12px;
+}
+
+.inventory li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+}
+
+.skills {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 16px 32px;
+}
+
+.skills dt {
+	font-weight: 700;
+}
+
+/* A folha com moldura de madeira que o museu usa nos quadros abertos. */
+.panel {
+	border: 3px solid var(--wood);
+	background: var(--paper);
+}
+
+.projects {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+	gap: 24px;
+}
+
+.small {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+
+.projects li {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 18px;
+}
+
+.projects img {
+	width: calc(100% + 36px);
+	max-width: none;
+	margin: -18px -18px 8px;
+	border-bottom: 3px solid var(--wood);
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	margin-top: auto;
+	padding-top: 4px;
+}
+
+.writing li {
+	display: grid;
+	gap: 4px 24px;
+	padding: 18px;
+}
+
+.writing li + li {
+	border-top: 1px solid var(--line);
+}
+
+.writing li > div {
+	display: grid;
+	gap: 4px;
+}
+
+.events {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+	gap: 24px 16px;
+	line-height: 1.35;
+}
+
+.events .frame {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	margin-bottom: 8px;
+	border-width: 5px;
+}
+
+.floor {
+	position: relative;
+	padding: 72px var(--gutter) calc(56px + env(safe-area-inset-bottom, 0px));
+	background: url("/museum/textures/spruce_planks.png") 0 0 / 96px;
+	image-rendering: pixelated;
+}
+
+/* O rodapé da parede encontra o da lateral. */
+.floor::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 24px;
+	image-rendering: pixelated;
+	background: url("/museum/textures/stripped_oak_log.png") 0 0 / 64px;
+	box-shadow:
+		inset 0 -4px var(--shade),
+		0 6px rgb(0 0 0 / 25%);
+}
+
+.floor .section {
+	gap: 16px;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px;
+	border: 4px solid var(--wood);
+	background: var(--paper);
+}
+
+.email {
+	font-size: clamp(17px, 4.6vw, 24px);
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 700px) {
+	.hero {
+		gap: 12px 40px;
+	}
+
+	.hero .frame {
+		grid-row: span 2;
+		align-self: start;
+		width: 180px;
+		border-width: 8px;
+	}
+
+	.about {
+		grid-column: 2;
+	}
+
+	.sections {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.career {
+		grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+		gap: 0;
+		text-align: center;
+	}
+
+	.career li {
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.career li:not(:last-child)::before {
+		top: calc(var(--emblem) / 2 - 2px);
+		bottom: auto;
+		left: calc(50% + var(--emblem) / 2);
+		width: calc(100% - var(--emblem));
+		height: 4px;
+	}
+
+	.writing li {
+		grid-template-columns: 150px minmax(0, 1fr);
+		padding: 20px 24px;
+	}
+}
+
+/* Com espaço, o índice vira uma coluna que acompanha a leitura. */
+@media (min-width: 1100px) {
+	.wall {
+		grid-template-columns: 180px minmax(0, 1fr);
+		column-gap: 56px;
+	}
+
+	.wall > * {
+		grid-column: 2;
+	}
+
+	.hero {
+		column-gap: 56px;
+	}
+
+	.wall > .hero {
+		grid-column: 1 / -1;
+	}
+
+	.wall > .sections {
+		position: sticky;
+		top: calc(var(--top) + 24px);
+		grid-row: 2 / span 5;
+		grid-column: 1;
+		grid-template-columns: minmax(0, 1fr);
+		align-self: start;
+	}
+}
