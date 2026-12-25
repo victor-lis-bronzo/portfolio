@@ -24,5 +24,11 @@ export const contact: Room = {
 		profile,
 		signs,
 	},
-	links: signs,
+	links: [
+		...signs,
+		{
+			label: { pt: "Versão em texto", en: "Text version" },
+			href: "/recruiter",
+		},
+	],
 };

@@ -12,10 +12,12 @@ import { LOCALES } from "@/shared/i18n/types";
 import { useLocaleStore } from "@/shared/state/locale-store";
 import type { MuseumHandle } from "../engine";
 import { describeRoom } from "../rules/room-view";
-import { createSession } from "../rules/session";
+import { canScroll, createSession } from "../rules/session";
 import { minecraft } from "../theme/minecraft";
+import { AchievementToast } from "./achievement-toast";
 import styles from "./museum.module.css";
 import { openLabel, strings } from "./strings";
+import { WallScroll } from "./wall-scroll";
 
 const DOUBLE_CLICK_MS = 400;
 
@@ -116,7 +118,9 @@ export function Museum({ assetUrl = publicUrl }: MuseumProps) {
 		next: `${strings.next[locale]} ${room.nextRoom}`,
 		end: strings.openCv[locale],
 	}[room.step];
-	const isComplete = state.visited.length === rooms.length;
+	const earned = state.earned.flatMap(
+		(id) => museum.achievements?.find((one) => one.id === id) ?? [],
+	);
 
 	return (
 		<div className={styles.museum} lang={locale}>
@@ -178,15 +182,20 @@ export function Museum({ assetUrl = publicUrl }: MuseumProps) {
 						</section>
 					)}
 				</div>
-				{isComplete && room.isLast && (
-					<p className={styles.toast} role="status">
-						{strings.complete[locale]}
-					</p>
-				)}
-				{!room.selected && (
-					<p className={styles.place} aria-hidden="true">
-						{room.title}
-					</p>
+				<AchievementToast earned={earned} locale={locale} assetUrl={assetUrl} />
+				{hasScene && canScroll(state) ? (
+					<WallScroll
+						session={session}
+						at={state.wallAt}
+						share={state.wallShare}
+						locale={locale}
+					/>
+				) : (
+					!room.selected && (
+						<p className={styles.place} aria-hidden="true">
+							{room.title}
+						</p>
+					)
 				)}
 			</div>
 

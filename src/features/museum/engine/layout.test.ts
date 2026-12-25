@@ -1,7 +1,14 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import type { Room } from "@/content/types";
-import { FRAME, layoutRooms } from "./layout";
+import {
+	distanceToFit,
+	FRAME,
+	galleryPose,
+	layoutRooms,
+	ROOM,
+	wallView,
+} from "./layout";
 
 const both = { pt: "a", en: "a" };
 const roomWith = (count: number): Room => ({
@@ -33,3 +40,24 @@ it.each([0, 1, 3, 4, 6, 7, 12, 25])(
 		}
 	},
 );
+
+it.each([1, 6, 12, 25])("com %i quadros, a rolagem mostra todos", (count) => {
+	const [room] = layoutRooms([roomWith(count)]);
+	const z = room.frames.map((frame) => frame[2]);
+	for (const aspect of [0.7, 0.9, 1.8, 2.9]) {
+		const { width, distance, share } = wallView(room, aspect);
+		expect(distance).toBeLessThan(ROOM.width);
+		// Um quadro inteiro cabe na largura, em qualquer tela.
+		expect(distance).toBeGreaterThanOrEqual(
+			distanceToFit(FRAME.width, FRAME.height, aspect),
+		);
+		const half = (width * share) / 2;
+		const start = galleryPose(room, aspect, 0).at[2];
+		const end = galleryPose(room, aspect, 1).at[2];
+		if (share === 1) expect(start).toBeCloseTo(end);
+		else {
+			expect(start + half).toBeGreaterThan(Math.max(...z) + FRAME.width / 2);
+			expect(end - half).toBeLessThan(Math.min(...z) - FRAME.width / 2);
+		}
+	}
+});

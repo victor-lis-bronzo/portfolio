@@ -1,3 +1,15 @@
+# Decisões — O museu vira a página inicial
+
+**Decisão:** o museu 3D substitui o estúdio isométrico em `/`. `/museum`, onde ele estreou, redireciona para a raiz. `/recruiter` continua.
+
+**O que saiu:** estúdio 3D, narrador, quadro branco, modal de eventos e o assistente de chat, com a rota `/api/chat` e a variável `GROQ_API_KEY`. O chat só abria dentro do quadro branco. Sem ele, a rota ficaria pública e sem uso.
+
+**Um cargo só:** nome, cargo e links das duas páginas vêm de `src/content/profile.ts`. Antes, uma página podia dizer uma coisa e a outra dizer outra.
+
+As seções abaixo sobre o estúdio e o narrador (Fases 1, 4 e 5) ficam como histórico.
+
+---
+
 # Decisões — `.gitattributes` fixando LF em todo o repo
 
 **Decisão:** adicionado `.gitattributes` na raiz com `* text=auto eol=lf`.

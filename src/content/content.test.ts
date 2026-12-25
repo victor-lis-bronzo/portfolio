@@ -20,7 +20,8 @@ it("o conteúdo do museu está completo e os arquivos existem", () => {
 	const problems = contentProblems(
 		museum,
 		filesIn("public/museum"),
-		filesIn("public"),
+		// Além dos arquivos, a página do recrutador também pode ser um link.
+		filesIn("public").add("recruiter"),
 	);
 	expect(problems, `\n\n${problems.join("\n")}\n`).toEqual([]);
 });

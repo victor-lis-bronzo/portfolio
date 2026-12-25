@@ -26,5 +26,9 @@ export const reception: Room = {
 	links: [
 		{ label: { pt: "Currículo", en: "CV" }, href: profile.cv },
 		{ label: { pt: "LinkedIn", en: "LinkedIn" }, href: profile.linkedin },
+		{
+			label: { pt: "Versão em texto", en: "Text version" },
+			href: "/recruiter",
+		},
 	],
 };

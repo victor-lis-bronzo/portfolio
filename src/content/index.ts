@@ -1,3 +1,4 @@
+import { achievements } from "./achievements";
 import { profile } from "./profile";
 import { contact } from "./rooms/contact";
 import { ecoPlay } from "./rooms/eco-play";
@@ -26,4 +27,5 @@ export const museum: MuseumContent = {
 		eventsRoom,
 		contact,
 	],
+	achievements,
 };

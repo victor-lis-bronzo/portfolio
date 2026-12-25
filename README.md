@@ -1,10 +1,10 @@
 # Portfolio
 
-| Immersive mode | Recruiter view |
+| Museum | Recruiter view |
 | --- | --- |
-| ![A 3D studio with desks, boards and a 3D printer, and the narrator telling the story below](docs/immersive-mode.png) | ![A plain page with name, summary and skills](docs/recruiter-view.png) |
+| ![A museum room in Minecraft style, with the career steps and tools on the wall](docs/museum.png) | ![A plain page with name, summary and skills](docs/recruiter-view.png) |
 
-My personal portfolio, in two versions of the same content. The immersive mode is a 3D studio where a narrator tells my story in chapters. The recruiter view is a simple page, easy to scan and good for search engines and résumé (ATS) software. Both are in English and Portuguese.
+My personal portfolio. The home page is a first-person 3D museum: ten rooms tell my story, with an object to try or a wall of frames in each one. The recruiter view is a simple page, easy to scan and good for search engines and résumé (ATS) software. Both are in English and Portuguese.
 
 **[Open the live site](https://victorlisbronzo.vercel.app)**
 
@@ -17,12 +17,10 @@ pnpm install
 pnpm dev      # http://localhost:3000
 ```
 
-It runs without any configuration, except for the chat assistant. To change the settings, copy `.env.example` to `.env.local`:
+It runs without any configuration. To change the settings, copy `.env.example` to `.env.local`:
 
 | Variable | Use |
 | --- | --- |
-| `GROQ_API_KEY` | Needed only by the chat assistant |
-| `GROQ_MODEL` | Optional: another Groq model |
 | `NEXT_PUBLIC_SITE_URL` | Public address of the site, for the sitemap and metadata. Set it before building for production; the default is `http://localhost:3000` |
 
 Other commands:
@@ -30,17 +28,19 @@ Other commands:
 ```bash
 pnpm build && pnpm start   # production build
 pnpm test                  # tests (Vitest)
+pnpm check:content         # checks what you edited in src/content
 pnpm lint                  # Biome
 pnpm format                # Biome, fixing the format
 ```
 
 ## How it is organized
 
-A single Next.js application (App Router). The content and the rules do not depend on React or on the 3D scene, so both modes read the same data.
+A single Next.js application (App Router).
 
-- `src/core/`: projects, skills, articles and the story, plus the interfaces and the state (Zustand). No React, Next.js or WebGL.
-- `src/features/`: one folder per feature, such as `scene-3d` (React Three Fiber), `recruiter`, `storyteller`, `whiteboard` (drawn with Rough.js), `events` and `whiteboard-assistant` (AI chat).
-- `src/shared/`: interface components, hooks and utilities.
-- `src/app/`: the routes, `/` and `/recruiter`, and the chat API.
+- `src/content/`: everything I edit in the museum: projects, posts, events, career, room stories and achievements. No 3D or interface code. The guide is in [`src/content/README.md`](src/content/README.md), in Portuguese.
+- `src/features/museum/`: the museum, in layers: rules, theme, 3D objects, engine (Three.js) and React shell. A test enforces which layer may import which.
+- `src/features/recruiter/` and `src/core/`: the recruiter page and its data.
+- `src/shared/`: interface components, languages and utilities.
+- `src/app/`: the routes, `/` and `/recruiter`.
 
 The reasons behind the design are in [`docs/architecture.md`](docs/architecture.md) and [`docs/decisions.md`](docs/decisions.md), in Portuguese.

@@ -40,7 +40,9 @@ it("sem 3D, um só botão leva da primeira à última sala", async () => {
 				);
 		}
 	}
-	expect(screen.getByText(/Museu completo/)).toBeInTheDocument();
+	expect(screen.getByRole("status")).toHaveTextContent(
+		"Desafio concluído!Museu completo",
+	);
 	// O fim destaca o currículo, e quem usa teclado chega nele.
 	expect(screen.getByRole("link", { name: "Abrir o currículo" })).toHaveFocus();
 });

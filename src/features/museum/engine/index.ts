@@ -20,6 +20,7 @@ import {
 	type RoomLayout,
 	sceneShape,
 	storyPose,
+	wallView,
 } from "./layout";
 import { layWire, type RedstoneWire } from "./redstone";
 import { buildStoryWall, type StoryWall } from "./story-wall";
@@ -142,7 +143,8 @@ export function mountMuseum(
 			pose = framePose(layout.frames[selected], rig.aspect);
 		else if (state.focus === "exhibit") {
 			if (view) pose = fitObject(view, rig.aspect);
-			else if (layout.frames.length > 0) pose = galleryPose(layout, rig.aspect);
+			else if (layout.frames.length > 0)
+				pose = galleryPose(layout, rig.aspect, state.wallAt);
 		}
 		const move = ([x, y, z]: CameraPose["from"]) =>
 			[x, y, z + layout.start] as const;
@@ -164,7 +166,14 @@ export function mountMuseum(
 		);
 		room.read.add(state.storyPage);
 	};
+	const fitWall = () => {
+		const { layout } = roomOf(rooms, session.getState().roomId);
+		session.fitWall(
+			layout.frames.length > 0 ? wallView(layout, rig.aspect).share : 1,
+		);
+	};
 	const follow = () => {
+		fitWall();
 		const state = session.getState();
 		if (
 			state.roomId !== shown.roomId ||
@@ -172,6 +181,7 @@ export function mountMuseum(
 			state.selectedId !== shown.selectedId
 		)
 			rig.flyTo(poseFor(state));
+		else if (state.wallAt !== shown.wallAt) rig.glideTo(poseFor(state));
 		if (
 			state.roomId !== shown.roomId ||
 			state.storyPage !== shown.storyPage ||
@@ -215,6 +225,7 @@ export function mountMuseum(
 		if (!clientWidth || !clientHeight) return;
 		renderer.setSize(clientWidth, clientHeight, false);
 		rig.resize(clientWidth / clientHeight);
+		fitWall();
 		const shape = sceneShape(clientWidth, clientHeight);
 		upClose = shape !== "wide";
 		for (const room of rooms)

@@ -1,10 +1,11 @@
 import * as THREE from "three";
 import { LINK } from "../objects/contract";
-import type { MuseumSession } from "../rules/session";
+import { canScroll, type MuseumSession } from "../rules/session";
 import type { CameraRig } from "./camera";
 
 const CLICK_TOLERANCE = 6;
 const TURN_PER_PIXEL = 0.003;
+const LINE_HEIGHT = 40;
 
 export const markRoom = (group: THREE.Object3D, roomId: string) => {
 	group.userData.roomId = roomId;
@@ -18,7 +19,7 @@ interface Hit {
 	story?: boolean;
 }
 
-/** Clique vira ação da sessão; arrastar vira a cabeça. */
+/** Clique vira ação da sessão; arrastar vira a cabeça ou rola a parede. */
 export function listenToPointer({
 	canvas,
 	scene,
@@ -36,7 +37,13 @@ export function listenToPointer({
 	const raycaster = new THREE.Raycaster();
 	const events = new AbortController();
 	const { signal } = events;
-	let drag: { x: number; y: number; turn: number; moved: number } | null = null;
+	let drag: {
+		x: number;
+		y: number;
+		turn: number;
+		moved: number;
+		lastX: number;
+	} | null = null;
 
 	const hitAt = ({ clientX, clientY }: PointerEvent): Hit => {
 		const { left, top, width, height } = canvas.getBoundingClientRect();
@@ -86,7 +93,13 @@ export function listenToPointer({
 		"pointerdown",
 		(event) => {
 			if (event.button !== 0 || !event.isPrimary) return;
-			drag = { x: event.clientX, y: event.clientY, turn: rig.turn, moved: 0 };
+			drag = {
+				x: event.clientX,
+				y: event.clientY,
+				turn: rig.turn,
+				moved: 0,
+				lastX: event.clientX,
+			};
 			canvas.setPointerCapture(event.pointerId);
 		},
 		{ signal },
@@ -105,7 +118,10 @@ export function listenToPointer({
 			);
 			if (drag.moved < CLICK_TOLERANCE) return;
 			session.stay();
-			rig.turn = drag.turn + distance * TURN_PER_PIXEL;
+			if (canScroll(session.getState())) {
+				session.scrollBy((drag.lastX - event.clientX) / canvas.clientWidth);
+				drag.lastX = event.clientX;
+			} else rig.turn = drag.turn + distance * TURN_PER_PIXEL;
 		},
 		{ signal },
 	);
@@ -123,6 +139,24 @@ export function listenToPointer({
 			drag = null;
 		},
 		{ signal },
+	);
+	canvas.addEventListener(
+		"wheel",
+		(event) => {
+			const before = session.getState();
+			// Ctrl + roda é o zoom do navegador.
+			if (event.ctrlKey || !canScroll(before)) return;
+			const { deltaX, deltaY, deltaMode } = event;
+			const sideways = Math.abs(deltaX) > Math.abs(deltaY);
+			const lines = deltaMode === WheelEvent.DOM_DELTA_LINE ? LINE_HEIGHT : 1;
+			session.scrollBy(
+				((sideways ? deltaX : deltaY) * lines) / canvas.clientWidth,
+			);
+			// Na ponta, a página volta a rolar. De lado, nunca: seria "voltar".
+			if (sideways || session.getState().wallAt !== before.wallAt)
+				event.preventDefault();
+		},
+		{ signal, passive: false },
 	);
 	return () => events.abort();
 }

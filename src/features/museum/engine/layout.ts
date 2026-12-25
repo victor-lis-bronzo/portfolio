@@ -85,26 +85,35 @@ export function storyPose(
 	return { from: [-0.7, 1.85, wall + 6], at: [2, 1.85, wall] };
 }
 
-export function galleryPose(
-	{ length, frames }: RoomLayout,
-	aspect: number,
-): CameraPose {
-	const [x] = frames[0];
+/** Altura vista quando a parede rola: as duas linhas e espaço para a barra. */
+const SCROLL_VIEW = 3.5;
+/** Largura mínima: um quadro inteiro e a beira do próximo. */
+const PEEK = 2.6;
+
+/** De quão longe olhar a parede, e que parte dela cabe na tela. */
+export function wallView({ frames }: RoomLayout, aspect: number) {
 	const rows = new Set(frames.map(([, y]) => y)).size;
-	const columns = Math.ceil(frames.length / rows);
-	const distance = distanceToFit(
-		columns * SPACING,
-		rows * (FRAME.height + 0.3),
-		aspect,
-	);
-	const farthest = ROOM.width - 0.8;
-	// Se a parede não cabe na tela, começa pelos primeiros quadros.
-	const hidden = Math.max(0, 1 - farthest / distance) * columns * SPACING;
-	const z = -length / 2 + hidden / 2;
-	return {
-		from: [x + Math.min(distance, farthest), 2.05, z],
-		at: [x, 2.05, z],
-	};
+	const width = Math.ceil(frames.length / rows) * SPACING;
+	const whole = distanceToFit(width, rows * (FRAME.height + 0.3), aspect);
+	const readable = distanceToFit(PEEK, SCROLL_VIEW, aspect);
+	if (whole <= readable) return { width, distance: whole, share: 1 };
+	const slope = 2 * Math.tan((fieldOfView(aspect) * Math.PI) / 360);
+	const share = Math.min(1, (readable * slope * aspect) / width);
+	return { width, distance: readable, share };
+}
+
+/** `at` vai de 0, nos primeiros quadros, a 1, nos últimos. */
+export function galleryPose(
+	layout: RoomLayout,
+	aspect: number,
+	at = 0,
+): CameraPose {
+	const [x, , first] = layout.frames[0];
+	const { width, distance, share } = wallView(layout, aspect);
+	const start = first + SPACING / 2;
+	const z = start - width * (share / 2 + at * (1 - share));
+	const y = share < 1 ? 1.85 : 2.05;
+	return { from: [x + distance, y, z], at: [x, y, z] };
 }
 
 /**

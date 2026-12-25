@@ -133,8 +133,26 @@ export interface Room {
 	object?: ObjectContent;
 }
 
+/** O que a pessoa precisa fazer para ganhar a conquista. */
+export type AchievementRule =
+	| { kind: "every-room" }
+	/** Acionar o objeto de uma sala tantas vezes. */
+	| { kind: "actions"; room: string; count: number }
+	/** Abrir todos os quadros de uma sala. */
+	| { kind: "every-frame"; room: string };
+
+export interface Achievement {
+	id: string;
+	name: Localized;
+	item: ItemName;
+	/** "goal" e "challenge" são as mais difíceis, como no jogo. */
+	frame?: EmblemFrame;
+	when: AchievementRule;
+}
+
 export interface MuseumContent {
 	profile: Profile;
 	/** A ordem da lista é a ordem do passeio. */
 	rooms: Room[];
+	achievements?: Achievement[];
 }

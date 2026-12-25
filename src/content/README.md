@@ -10,6 +10,7 @@ Tudo que você troca no museu está nesta pasta. Nenhum arquivo daqui tem códig
 | Trajetória e ferramentas | `career.ts` | `public/museum/items/` e `public/museum/skills/` |
 | Nome, cargo e contatos | `profile.ts` | `public/museum/profile/` |
 | História de uma sala | `rooms/<sala>.ts` | `public/museum/items/` |
+| Conquistas | `achievements.ts` | `public/museum/items/` |
 | Ordem das salas | `index.ts` | |
 
 Depois de mudar, rode:
