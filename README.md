@@ -1,48 +1,67 @@
-# Portfolio
+# Victor Lis Bronzo · Portfolio
 
-| Museum | Recruiter view |
+My portfolio is a 3D museum you walk through in the browser. Ten rooms tell my story as a back-end developer, and many have something to try: open a smart locker, attack an MQTT broker, toss a bottle cap.
+
+**[Visit the museum](https://victorlisbronzo.vercel.app)** · **[Read the text version](https://victorlisbronzo.vercel.app/recruiter)** · **[Download my CV](https://victorlisbronzo.vercel.app/cv.pdf)** · [Em português](https://victorlisbronzo.vercel.app/pt)
+
+[![The museum reception: career steps and main tools on the wall](docs/images/reception.png)](https://victorlisbronzo.vercel.app)
+
+| Smart lockers, from my work at StarSeg | Projects on the wall |
 | --- | --- |
-| ![A museum room in Minecraft style, with the career steps and tools on the wall](docs/museum.png) | ![A plain page with name, summary and skills](docs/recruiter-view.png) |
+| ![A face reader next to a wall of lockers, with one door open and a parcel inside](docs/images/starseg.png) | ![Six framed projects on a wall](docs/images/projects.png) |
+| **Eco-Play, my capstone project** | **Text version, for a quick read** |
+| ![A bottle cap toss game with a target and a scoreboard](docs/images/eco-play.png) | ![A plain page with photo, name, summary and career](docs/images/recruiter-view.png) |
 
-My personal portfolio. The home page is a first-person 3D museum: ten rooms tell my story, with an object to try or a wall of frames in each one. The recruiter view is a simple page, easy to scan and good for search engines and résumé (ATS) software. Both are in English and Portuguese.
+## What is in it
 
-**[Open the live site](https://victorlisbronzo.vercel.app)**
+- **Two ways to read it.** The museum, or a plain page with the same story that is quick to scan and easy for résumé (ATS) software to read.
+- **English and Portuguese**, each with its own address.
+- **Works without 3D.** If the browser has no WebGL, the full story appears as text. If the visitor prefers reduced motion, the camera doesn't travel between rooms.
+- **Ready for search engines.** Static pages, sitemap and structured data.
 
-## Running it
+## Built with
 
-You need Node.js 20.9 or newer and pnpm 11.18.0.
+Next.js 16, React 19, TypeScript, Three.js, Tailwind CSS 4, Vitest and Biome. GitHub Actions runs lint, tests and build on every pull request, and the site is hosted on Vercel.
+
+## How the code is organized
+
+| Folder | What it holds |
+| --- | --- |
+| `src/content` | The museum's text, projects and events. No 3D or interface code |
+| `src/features/museum` | The museum: rules, 3D objects, engine and React interface |
+| `src/features/recruiter` | The text version |
+| `src/features/site` | Page titles, structured data and the text search engines read |
+| `src/core` | Detailed data for the text version |
+| `src/shared` | Languages, components and utilities |
+| `src/app` | Routes |
+
+Two choices worth a look:
+
+- **Content is separate from code.** I can change a project or a story by editing one file, and `pnpm check:content` tells me what is wrong and where.
+- **The museum is split into layers.** The tour's rules know nothing about 3D or React, and [a test](src/features/museum/architecture.test.ts) fails if a layer imports one it shouldn't.
+
+More detail, in Portuguese: [architecture](docs/architecture.md), [decisions](docs/decisions.md) and [how to edit the content](src/content/README.md).
+
+## Run it locally
+
+You need Node.js 22 and pnpm 11.
 
 ```bash
 pnpm install
 pnpm dev      # http://localhost:3000
 ```
 
-It runs without any configuration. To change the settings, copy `.env.example` to `.env.local`:
+No configuration is needed. The two optional variables are explained in [`.env.example`](.env.example).
 
-| Variable | Use |
+| Command | What it does |
 | --- | --- |
-| `GOOGLE_SITE_VERIFICATION` | Optional: the Google Search Console code that proves the site is yours |
-| `NEXT_PUBLIC_SITE_URL` | Public address of the site, for the sitemap and metadata. Set it before building for production; the default is `http://localhost:3000` |
+| `pnpm test` | Runs the tests |
+| `pnpm check:content` | Checks the files in `src/content` |
+| `pnpm lint` | Checks code style |
+| `pnpm build && pnpm start` | Builds and serves the production version |
 
-Other commands:
+## Contact
 
-```bash
-pnpm build && pnpm start   # production build
-pnpm test                  # tests (Vitest)
-pnpm check:content         # checks what you edited in src/content
-pnpm lint                  # Biome
-pnpm format                # Biome, fixing the format
-```
+[LinkedIn](https://www.linkedin.com/in/victor-lis-bronzo/) · [GitHub](https://github.com/victor-lis-bronzo) · [dev.to](https://dev.to/victorlisbronzo)
 
-## How it is organized
-
-A single Next.js application (App Router).
-
-- `src/content/`: everything I edit in the museum: projects, posts, events, career, room stories and achievements. No 3D or interface code. The guide is in [`src/content/README.md`](src/content/README.md), in Portuguese.
-- `src/features/museum/`: the museum, in layers: rules, theme, 3D objects, engine (Three.js) and React shell. A test enforces which layer may import which.
-- `src/features/recruiter/` and `src/core/`: the recruiter page and its data.
-- `src/features/site/`: titles, structured data and the content search engines read.
-- `src/shared/`: interface components, languages and utilities.
-- `src/app/`: the routes. Each page has one address per language: `/` and `/pt`, `/recruiter` and `/pt/recruiter`.
-
-The reasons behind the design are in [`docs/architecture.md`](docs/architecture.md) and [`docs/decisions.md`](docs/decisions.md), in Portuguese.
+The block textures and items belong to Mojang. This project is not affiliated with Mojang or Microsoft.
