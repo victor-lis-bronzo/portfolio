@@ -1,0 +1,553 @@
+.museum {
+	--ink: #1d1f21;
+	--paper: #f4f1ec;
+	--line: #cbc4b8;
+	--wood: #3e2a12;
+	--red: #961d13;
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+	overflow: hidden;
+	background: var(--paper);
+	color: var(--ink);
+	color-scheme: light;
+	font-family: var(--font-museum), Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.museum button,
+.museum a {
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.museum :focus-visible {
+	outline: 3px solid var(--red);
+	outline-offset: 2px;
+}
+
+.top {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 8px 16px;
+}
+
+.top h1 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.who {
+	display: flex;
+	align-items: baseline;
+	gap: 4px 16px;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.who p {
+	margin: 0;
+	overflow: hidden;
+	color: #55524c;
+	text-overflow: ellipsis;
+}
+
+.contacts {
+	display: flex;
+	gap: 20px;
+	margin-left: auto;
+}
+
+.top a,
+.links a,
+.card a {
+	color: var(--red);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.top a {
+	padding: 8px 0;
+}
+
+.top fieldset {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.top fieldset button {
+	min-width: 40px;
+	min-height: 40px;
+	border: 0;
+	background: none;
+	color: #55524c;
+}
+
+.top fieldset button[aria-pressed="true"] {
+	color: var(--ink);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.view {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	background: #dfe6ea;
+}
+
+.stage,
+.stage canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.stage canvas {
+	touch-action: pan-y;
+}
+
+.story {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	align-content: center;
+	max-width: 36rem;
+	margin: 0 auto;
+	padding: 24px;
+	font-size: 20px;
+}
+
+.story h2,
+.card h2 {
+	margin: 0 0 8px;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.story p {
+	margin: 0 0 12px;
+}
+
+.hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.card {
+	position: absolute;
+	right: 16px;
+	bottom: 16px;
+	left: 16px;
+	max-width: 22rem;
+	max-height: calc(100% - 32px);
+	overflow-y: auto;
+	padding: 16px 18px;
+	border: 3px solid var(--wood);
+	background: var(--paper);
+}
+
+.card p {
+	margin: 0 0 8px;
+}
+
+.card div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.card button {
+	min-height: 40px;
+	padding: 0 8px;
+	border: 0;
+	background: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Como no jogo: o nome do que está na mão aparece sobre a barra de itens. */
+.place {
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	margin: 0;
+	padding: 2px 12px;
+	background: #1d1f21;
+	color: #fff;
+	font-family: var(--font-museum-pixel), monospace;
+	font-size: 22px;
+	line-height: 1.2;
+	white-space: nowrap;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.toast {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	max-width: 18rem;
+	margin: 0;
+	padding: 12px 16px;
+	border: 3px solid var(--wood);
+	background: var(--paper);
+	font-weight: 700;
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 24px;
+	padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+}
+
+/* Um espaço por sala: a barra de itens do jogo como menu. */
+.hotbar {
+	display: flex;
+	max-width: 100%;
+	overflow-x: auto;
+	border: 3px solid var(--wood);
+	background: #8b8b8b;
+}
+
+.hotbar button {
+	flex: 1 0 36px;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	min-width: 36px;
+	height: 48px;
+	padding: 0;
+	border: 3px solid;
+	border-color: #373737 #ffffff #ffffff #373737;
+	background: #8b8b8b;
+}
+
+.hotbar img {
+	width: 32px;
+	height: 32px;
+	image-rendering: pixelated;
+	opacity: 0.6;
+}
+
+.hotbar [data-visited] img,
+.hotbar button:hover img {
+	opacity: 1;
+}
+
+.hotbar [aria-current] {
+	border-color: var(--red);
+	background: #e9e3d8;
+}
+
+.hotbar :focus-visible {
+	outline-offset: -3px;
+}
+
+/* Uma linha só: a altura da cena não muda de uma sala para outra. */
+.actions {
+	display: flex;
+	gap: 8px;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.actions button,
+.actions a {
+	min-height: 46px;
+	padding: 8px 16px;
+	border: 2px solid var(--wood);
+	border-radius: 0;
+	background: transparent;
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.actions button:hover:not(:disabled) {
+	background: #e6dfd3;
+}
+
+.actions button:disabled {
+	border-color: var(--line);
+	color: #8a857b;
+	cursor: default;
+}
+
+.actions .primary,
+.actions .primary:hover:not(:disabled) {
+	background: var(--wood);
+	color: #fff;
+	text-align: center;
+	text-decoration: none;
+}
+
+.actions a {
+	display: grid;
+	place-items: center;
+}
+
+.links {
+	display: flex;
+	flex: 1 0 100%;
+	gap: 0 20px;
+	min-width: 0;
+	overflow-x: auto;
+	white-space: nowrap;
+	min-height: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.links a,
+.links button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+}
+
+.links button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.links button[aria-pressed="true"] {
+	color: var(--red);
+	font-weight: 700;
+}
+
+/* Sem espaço sobrando, o aviso final ocupa o lugar do nome da sala. */
+@media (max-width: 1180px), (max-height: 500px) {
+	.toast {
+		top: auto;
+		right: 0;
+		bottom: 8px;
+		left: 0;
+		width: fit-content;
+		max-width: calc(100% - 24px);
+		margin: 0 auto;
+		padding: 4px 12px;
+		border-width: 2px;
+		font-size: 14px;
+		text-align: center;
+	}
+
+	.toast + .place {
+		display: none;
+	}
+}
+
+/* Barra de itens em cima, botões embaixo. */
+@media (max-width: 1180px) {
+	.hotbar,
+	.actions {
+		width: 100%;
+	}
+
+	.hotbar button {
+		width: auto;
+	}
+
+	.actions .primary {
+		margin-left: auto;
+	}
+}
+
+@media (max-width: 900px) {
+	.who {
+		display: block;
+		line-height: 1.25;
+	}
+
+	.who p {
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 640px) {
+	.who {
+		flex-basis: 100%;
+		padding-top: 4px;
+	}
+
+	.who p {
+		font-size: 13px;
+	}
+
+	.top {
+		flex-wrap: wrap;
+		gap: 0 16px;
+		padding: 2px 12px;
+	}
+
+	.top fieldset {
+		margin-left: auto;
+	}
+
+	.contacts {
+		flex: 1;
+		margin: 0;
+	}
+
+	.top a {
+		padding: 4px 0 8px;
+	}
+
+	.controls {
+		gap: 8px;
+		padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+	}
+
+	.hotbar button {
+		min-width: 28px;
+		flex-basis: 28px;
+		height: 42px;
+		border-width: 2px;
+	}
+
+	.hotbar img {
+		width: 24px;
+		height: 24px;
+	}
+
+	/* Voltar e a ação na primeira linha; o botão principal sozinho na segunda. */
+	.actions {
+		flex-wrap: wrap;
+	}
+
+	.actions button,
+	.actions a {
+		flex: 1 1 auto;
+		padding: 6px 10px;
+	}
+
+	.actions .primary {
+		flex-basis: 100%;
+	}
+}
+
+/* Celular deitado: a cena fica com quase toda a altura. */
+@media (max-height: 500px) and (min-width: 561px) {
+	.museum {
+		font-size: 14px;
+	}
+
+	.top {
+		flex-wrap: nowrap;
+		padding: 0 12px;
+	}
+
+	.contacts {
+		flex: none;
+		margin-left: auto;
+	}
+
+	.top fieldset {
+		margin-left: 0;
+	}
+
+	.controls {
+		flex-wrap: nowrap;
+		gap: 12px;
+		padding: 4px 12px;
+	}
+
+	.hotbar,
+	.actions {
+		width: auto;
+	}
+
+	.hotbar button {
+		flex: 0 0 28px;
+		min-width: 28px;
+		height: 36px;
+		border-width: 2px;
+	}
+
+	.hotbar img {
+		width: 20px;
+		height: 20px;
+	}
+
+	.actions {
+		flex: 1;
+		flex-wrap: nowrap;
+	}
+
+	.who {
+		flex: 0 1 auto;
+		padding: 0;
+	}
+
+	.who p {
+		font-size: 12px;
+	}
+
+	.actions button,
+	.actions .primary {
+		flex: 0 1 auto;
+		min-height: 36px;
+		padding: 4px 10px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.actions .primary {
+		flex-shrink: 0;
+	}
+
+	.links {
+		display: none;
+	}
+
+	.place {
+		right: 8px;
+		left: auto;
+		font-size: 18px;
+		transform: none;
+	}
+
+	.card {
+		right: auto;
+		bottom: 8px;
+		left: 8px;
+		width: 16rem;
+		max-height: calc(100% - 16px);
+		padding: 10px 12px;
+	}
+
+	.card h2 {
+		font-size: 18px;
+	}
+}
+
+/* Deitado e estreito: a barra de itens já leva de volta. */
+@media (max-height: 500px) and (min-width: 561px) and (max-width: 760px) {
+	.controls,
+	.actions {
+		gap: 6px;
+	}
+
+	.actions button:first-child {
+		display: none;
+	}
+}
