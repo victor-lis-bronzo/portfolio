@@ -7,6 +7,8 @@ import type { Locale } from "./types";
 export interface UiStrings {
 	openMuseum: string;
 	localeToggleLabel: string;
+	sectionsLabel: string;
+	allSkills: string;
 	sectionSkills: string;
 	sectionProjects: string;
 	sectionStory: string;
@@ -19,8 +21,6 @@ export interface UiStrings {
 	projectBy: string;
 	viewProject: string;
 	viewSource: string;
-	readArticle: string;
-	readPost: string;
 	skillCategoryFrontend: string;
 	skillCategoryBackend: string;
 	skillCategoryDatabase: string;
@@ -33,11 +33,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 	en: {
 		openMuseum: "3D museum",
 		localeToggleLabel: "Language",
+		sectionsLabel: "On this page",
+		allSkills: "Everything I work with",
 		sectionSkills: "Skills",
 		sectionProjects: "Projects",
 		sectionStory: "My path",
 		sectionWriting: "Articles and posts",
-		sectionEvents: "Tech events",
+		sectionEvents: "Events",
 		sectionContact: "Contact",
 		downloadCv: "Download résumé",
 		copyEmail: "Copy e-mail",
@@ -45,8 +47,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 		projectBy: "project by",
 		viewProject: "Open the project",
 		viewSource: "View the source",
-		readArticle: "Read the article",
-		readPost: "Read the post",
 		skillCategoryFrontend: "Frontend",
 		skillCategoryBackend: "Backend",
 		skillCategoryDatabase: "Databases",
@@ -57,11 +57,13 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 	pt: {
 		openMuseum: "Museu 3D",
 		localeToggleLabel: "Idioma",
-		sectionSkills: "Skills",
+		sectionsLabel: "Nesta página",
+		allSkills: "Tudo com que trabalho",
+		sectionSkills: "Ferramentas",
 		sectionProjects: "Projetos",
 		sectionStory: "Trajetória",
 		sectionWriting: "Artigos e posts",
-		sectionEvents: "Eventos de tecnologia",
+		sectionEvents: "Eventos",
 		sectionContact: "Contato",
 		downloadCv: "Baixar currículo",
 		copyEmail: "Copiar e-mail",
@@ -69,8 +71,6 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 		projectBy: "projeto de",
 		viewProject: "Abrir o projeto",
 		viewSource: "Ver o código-fonte",
-		readArticle: "Ler o artigo",
-		readPost: "Ler o post",
 		skillCategoryFrontend: "Frontend",
 		skillCategoryBackend: "Backend",
 		skillCategoryDatabase: "Bancos de dados",

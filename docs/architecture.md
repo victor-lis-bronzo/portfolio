@@ -21,7 +21,7 @@ src/
 │   ├── recruiter/      # Componentes da versão em texto
 │   └── site/           # Títulos, dados estruturados e o conteúdo que os buscadores leem
 ├── core/               # Dados detalhados da versão em texto
-├── shared/             # Endereços, idioma, componentes e utilitários
+├── shared/             # Endereços, idioma e utilitários
 └── app/                # Rotas
 ```
 
@@ -36,6 +36,8 @@ src/
 ## Versão em texto
 
 Mostra tudo do museu em uma página comum: história, projetos, artigos, posts e eventos. `features/site/text-content.ts` junta os projetos e artigos detalhados de `core/data/` com o que está em `content/` e ainda não aparece lá. Quem acrescenta um post em `content/posts.ts` já o coloca nesta página.
+
+O visual é uma sala do museu em duas dimensões, com as texturas, os itens e as cores do 3D: parede de quartzo, rodapé de madeira pela esquerda e o chão no fim. Está tudo em `features/recruiter/recruiter.module.css`. As cores comuns às duas páginas ficam em `app/globals.css`.
 
 ## Buscadores
 

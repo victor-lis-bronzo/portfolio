@@ -1,17 +1,11 @@
 .museum {
-	--ink: #1d1f21;
-	--paper: #f4f1ec;
-	--line: #cbc4b8;
-	--wood: #3e2a12;
-	--red: #961d13;
 	display: flex;
 	flex-direction: column;
 	height: 100dvh;
 	overflow: hidden;
 	background: var(--paper);
 	color: var(--ink);
-	color-scheme: light;
-	font-family: var(--font-museum), Arial, sans-serif;
+	font-family: var(--font-text), Arial, sans-serif;
 	font-size: 16px;
 	line-height: 1.5;
 }
@@ -190,7 +184,7 @@
 	padding: 2px 12px;
 	background: #1d1f21;
 	color: #fff;
-	font-family: var(--font-museum-pixel), monospace;
+	font-family: var(--font-pixel), monospace;
 	font-size: 22px;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -310,7 +304,7 @@
 		-4px 0 #555555,
 		4px 0 #555555;
 	color: #fff;
-	font-family: var(--font-museum-pixel), monospace;
+	font-family: var(--font-pixel), monospace;
 	font-size: 24px;
 	line-height: 1;
 	pointer-events: none;
