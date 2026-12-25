@@ -7,18 +7,20 @@ import type { Locale } from "./types";
 export interface UiStrings {
 	openMuseum: string;
 	localeToggleLabel: string;
-	localeEnglish: string;
-	localePortuguese: string;
 	sectionSkills: string;
 	sectionProjects: string;
-	sectionArticles: string;
+	sectionStory: string;
+	sectionWriting: string;
+	sectionEvents: string;
 	sectionContact: string;
 	downloadCv: string;
 	copyEmail: string;
 	emailCopied: string;
+	projectBy: string;
 	viewProject: string;
 	viewSource: string;
 	readArticle: string;
+	readPost: string;
 	skillCategoryFrontend: string;
 	skillCategoryBackend: string;
 	skillCategoryDatabase: string;
@@ -31,18 +33,20 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 	en: {
 		openMuseum: "3D museum",
 		localeToggleLabel: "Language",
-		localeEnglish: "EN",
-		localePortuguese: "PT",
 		sectionSkills: "Skills",
 		sectionProjects: "Projects",
-		sectionArticles: "Writing",
+		sectionStory: "My path",
+		sectionWriting: "Articles and posts",
+		sectionEvents: "Tech events",
 		sectionContact: "Contact",
 		downloadCv: "Download résumé",
 		copyEmail: "Copy e-mail",
 		emailCopied: "Copied!",
+		projectBy: "project by",
 		viewProject: "Open the project",
 		viewSource: "View the source",
 		readArticle: "Read the article",
+		readPost: "Read the post",
 		skillCategoryFrontend: "Frontend",
 		skillCategoryBackend: "Backend",
 		skillCategoryDatabase: "Databases",
@@ -53,18 +57,20 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
 	pt: {
 		openMuseum: "Museu 3D",
 		localeToggleLabel: "Idioma",
-		localeEnglish: "EN",
-		localePortuguese: "PT",
 		sectionSkills: "Skills",
 		sectionProjects: "Projetos",
-		sectionArticles: "Publicações",
+		sectionStory: "Trajetória",
+		sectionWriting: "Artigos e posts",
+		sectionEvents: "Eventos de tecnologia",
 		sectionContact: "Contato",
 		downloadCv: "Baixar currículo",
 		copyEmail: "Copiar e-mail",
 		emailCopied: "Copiado!",
+		projectBy: "projeto de",
 		viewProject: "Abrir o projeto",
 		viewSource: "Ver o código-fonte",
 		readArticle: "Ler o artigo",
+		readPost: "Ler o post",
 		skillCategoryFrontend: "Frontend",
 		skillCategoryBackend: "Backend",
 		skillCategoryDatabase: "Bancos de dados",

@@ -19,7 +19,10 @@ export const articles: Article[] = [
 				"passando por seis estágios de validação, incluindo testes, migrações " +
 				"verificadas em banco descartável e smoke tests.",
 		},
-		href: "https://dev.to/victorlisbronzo/de-merge-e-deploy-para-release-engineering-com-github-actions-1a8h",
+		href: {
+			en: "https://dev.to/victorlisbronzo/from-merge-is-deploy-to-release-engineering-with-github-actions-3h19",
+			pt: "https://dev.to/victorlisbronzo/de-merge-e-deploy-para-release-engineering-com-github-actions-1a8h",
+		},
 		publishedAt: "2026-08-25",
 		tags: ["performance", "security", "development", "productivity"],
 	},
@@ -39,7 +42,10 @@ export const articles: Article[] = [
 				"sim de abstrações que você controla — assim uma implementação pode ser " +
 				"trocada sem tocar na lógica central.",
 		},
-		href: "https://dev.to/victorlisbronzo/principio-da-inversao-de-dependencia-1n86",
+		href: {
+			en: "https://dev.to/victorlisbronzo/dependency-inversion-principle-5a99",
+			pt: "https://dev.to/victorlisbronzo/principio-da-inversao-de-dependencia-1n86",
+		},
 		publishedAt: "2026-08-20",
 		tags: [
 			"architecture",
@@ -64,7 +70,10 @@ export const articles: Article[] = [
 				"implementar métodos que nunca usam. Quebrar uma interface grande em " +
 				"contratos bem definidos deixa o código modular e menos acoplado.",
 		},
-		href: "https://dev.to/victorlisbronzo/principio-da-segregacao-de-interfaces-72a",
+		href: {
+			en: "https://dev.to/victorlisbronzo/interface-segregation-principle-1l0m",
+			pt: "https://dev.to/victorlisbronzo/principio-da-segregacao-de-interfaces-72a",
+		},
 		publishedAt: "2026-08-20",
 		tags: ["solidprinciples", "isp", "programming"],
 	},
@@ -84,7 +93,10 @@ export const articles: Article[] = [
 				"a aplicação — nada de subclasse que lança erro no comportamento herdado ou o " +
 				"remove em silêncio. Acertar isso é um problema de design de hierarquia.",
 		},
-		href: "https://dev.to/victorlisbronzo/principio-da-substituicao-de-liskov-4ao9",
+		href: {
+			en: "https://dev.to/victorlisbronzo/liskov-substitution-principle-67n",
+			pt: "https://dev.to/victorlisbronzo/principio-da-substituicao-de-liskov-4ao9",
+		},
 		publishedAt: "2026-08-20",
 		tags: [
 			"architecture",
@@ -109,7 +121,10 @@ export const articles: Article[] = [
 				"e abstrações substituem cadeias crescentes de if-else e switch, permitindo " +
 				"somar comportamento sem editar o que já funciona.",
 		},
-		href: "https://dev.to/victorlisbronzo/principio-de-abertofechado-55kc",
+		href: {
+			en: "https://dev.to/victorlisbronzo/open-closed-principle-mkm",
+			pt: "https://dev.to/victorlisbronzo/principio-de-abertofechado-55kc",
+		},
 		publishedAt: "2026-07-14",
 		tags: ["ocp", "openclosedprinciple", "solidprinciples", "programming"],
 	},
@@ -129,7 +144,10 @@ export const articles: Article[] = [
 				"Classes acumulam responsabilidades e como dividi-las em classes " +
 				"especializadas que encaixam em arquiteturas como a Clean Architecture.",
 		},
-		href: "https://dev.to/victorlisbronzo/principio-da-responsabilidade-unica-301d",
+		href: {
+			en: "https://dev.to/victorlisbronzo/single-responsibility-principle-1g20",
+			pt: "https://dev.to/victorlisbronzo/principio-da-responsabilidade-unica-301d",
+		},
 		publishedAt: "2026-07-13",
 		tags: [
 			"solidprinciples",
@@ -151,8 +169,11 @@ export const articles: Article[] = [
 				"escalabilidade e manutenibilidade, com exemplos em TypeScript contrastando o " +
 				"anti-padrão e a correção de cada um.",
 		},
-		href: "https://dev.to/victorlisbronzo/solid-3b5c",
-		publishedAt: "2026-07-11",
+		href: {
+			en: "https://dev.to/victorlisbronzo/solid-3hje",
+			pt: "https://dev.to/victorlisbronzo/solid-3b5c",
+		},
+		publishedAt: { en: "2026-07-10", pt: "2026-07-11" },
 		tags: ["architecture", "beginners", "softwareengineering", "typescript"],
 	},
 ];

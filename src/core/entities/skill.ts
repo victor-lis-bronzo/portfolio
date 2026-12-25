@@ -1,3 +1,5 @@
+import type { Localized } from "@/shared/i18n/types";
+
 export type SkillCategory =
 	| "frontend"
 	| "backend"
@@ -8,6 +10,6 @@ export type SkillCategory =
 
 export interface Skill {
 	id: string;
-	name: string;
+	name: string | Localized;
 	category: SkillCategory;
 }

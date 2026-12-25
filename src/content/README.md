@@ -13,6 +13,8 @@ Tudo que você troca no museu está nesta pasta. Nenhum arquivo daqui tem códig
 | Conquistas | `achievements.ts` | `public/museum/items/` |
 | Ordem das salas | `index.ts` | |
 
+Mudou qualquer coisa? Atualize também a data `updatedAt` em `profile.ts`: ela avisa os buscadores para reler o site.
+
 Depois de mudar, rode:
 
 ```bash

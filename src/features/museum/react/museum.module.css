@@ -82,15 +82,18 @@
 	border: 0;
 }
 
-.top fieldset button {
+.top fieldset a {
+	display: grid;
+	place-items: center;
 	min-width: 40px;
 	min-height: 40px;
-	border: 0;
-	background: none;
+	padding: 0;
 	color: #55524c;
+	font-weight: 400;
+	text-decoration: none;
 }
 
-.top fieldset button[aria-pressed="true"] {
+.top fieldset a[aria-current] {
 	color: var(--ink);
 	font-weight: 700;
 	text-decoration: underline;

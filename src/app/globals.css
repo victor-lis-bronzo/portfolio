@@ -141,7 +141,7 @@
 
 /*
  * Safe-area helpers for notched devices (paired with `viewportFit: "cover"` in
- * app/layout.tsx). Each one owns the padding on its own side, so put them on a
+ * the root layouts). Each one owns the padding on its own side, so put them on a
  * wrapper and keep the design padding (p-*, px-*) on an inner element rather
  * than fighting Tailwind's utilities for the same declaration.
  */

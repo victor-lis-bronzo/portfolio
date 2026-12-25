@@ -3,7 +3,8 @@ import type { CareerStep, Skill } from "./types";
 // O mural da recepção: sua trajetória e suas ferramentas.
 //
 // - Novo passo na carreira: copie um bloco e edite. `item` é um símbolo de
-//   public/museum/items/. `frame: "goal"` marca o emprego atual.
+//   public/museum/items/. `frame: "goal"` marca o emprego atual, e `school`
+//   marca uma escola: "done" (concluída) ou "attending" (em andamento).
 // - Nova ferramenta: ponha o ícone em public/museum/skills/ e some uma linha.
 //
 // Depois rode: pnpm check:content
@@ -13,6 +14,7 @@ export const career: CareerStep[] = [
 		role: { pt: "Curso técnico", en: "Tech diploma" },
 		date: { pt: "2022 a 2024", en: "2022 to 2024" },
 		item: "book",
+		school: "done",
 	},
 	{
 		place: "Freelancer",
@@ -25,6 +27,7 @@ export const career: CareerStep[] = [
 		role: { pt: "Graduação em ADS", en: "IT degree" },
 		date: { pt: "até 2027", en: "due in 2027" },
 		item: "enchanted_book",
+		school: "attending",
 	},
 	{
 		place: "StarSeg",

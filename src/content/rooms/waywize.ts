@@ -15,14 +15,14 @@ export const waywize: Room = {
 			en: "The platform runs fitness studios. The core idea: whatever the owner does on screen, they can also ask the AI assistant to do.",
 		},
 		{
-			pt: "Escrevi especificações antes do código e entreguei em partes pequenas, com Python, FastAPI e React. As conversas ao lado são exemplos.",
-			en: "I wrote specs before code and shipped in small parts, with Python, FastAPI and React. The conversations beside you are examples.",
+			pt: "Escrevi especificações antes do código e entreguei em partes pequenas, com Python, FastAPI e React.",
+			en: "I wrote specs before code and shipped in small parts, with Python, FastAPI and React.",
 		},
 	],
 	object: {
 		kind: "chat",
 		action: { pt: "Fazer outro pedido", en: "Ask something else" },
-		title: { pt: "Assistente do estúdio", en: "Studio assistant" },
+		title: { pt: "Assistente (exemplo)", en: "Assistant (example)" },
 		exchanges: [
 			{
 				question: {
