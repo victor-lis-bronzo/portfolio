@@ -24,7 +24,7 @@ export const useLocaleStore = create<LocaleState>()(
 		{
 			name: LOCALE_STORAGE_KEY,
 			storage: createJSONStorage(() => localStorage),
-			// Same contract as `mode-store`: the server always renders the default
+			// The server always renders the default
 			// locale, and the persisted choice is applied after mount so hydration
 			// never mismatches.
 			skipHydration: true,

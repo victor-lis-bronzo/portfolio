@@ -97,6 +97,14 @@ export function buildRoom(
 			"trim",
 			ACROSS,
 		);
+		// O outro lado da mesma parede, visto por quem olha para trás.
+		kit.box(
+			room,
+			[sideWidth, 0.25, 0.07],
+			[x, 0.125, -length - 0.16],
+			"trim",
+			ACROSS,
+		);
 		kit.box(
 			room,
 			[0.25, door + 0.25, 0.37],

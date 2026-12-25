@@ -1,4 +1,5 @@
 import type { MuseumContent, Room } from "@/content/types";
+import { isEarned } from "./achievements";
 import { DEMO_PAUSE } from "./objects";
 
 export interface MuseumState {
@@ -17,6 +18,14 @@ export interface MuseumState {
 	readonly seen: readonly string[];
 	/** Quadro aberto na sala atual. */
 	readonly selectedId: string | null;
+	/** Posição na parede de quadros: 0 é o começo, 1 é o fim. */
+	readonly wallAt: number;
+	/** Parte da parede que cabe na tela. 1 = cabe inteira, nada a rolar. */
+	readonly wallShare: number;
+	/** Quadros já abertos, como "sala/quadro". */
+	readonly opened: readonly string[];
+	/** Conquistas, na ordem em que saíram. */
+	readonly earned: readonly string[];
 	/** Quantas vezes o objeto de cada sala foi acionado. */
 	readonly actions: Readonly<Record<string, number>>;
 }
@@ -39,6 +48,10 @@ export function nextStep(
 	return object && DEMO_PAUSE[object.kind] !== null ? "demo" : "next";
 }
 
+/** De frente para uma parede de quadros maior que a tela. */
+export const canScroll = ({ focus, selectedId, wallShare }: MuseumState) =>
+	focus === "exhibit" && selectedId === null && wallShare < 1;
+
 export interface MuseumSession {
 	getState(): MuseumState;
 	/** Avisa a cada mudança e devolve a função que cancela a assinatura. */
@@ -59,9 +72,18 @@ export interface MuseumSession {
 	select(itemId: string | null): void;
 	/** Olha o que está exposto e, se for um objeto, aciona. */
 	act(): void;
+	/** A cena informa quanto da parede cabe na tela. */
+	fitWall(share: number): void;
+	/** Leva a parede a uma posição, de 0 a 1. */
+	scrollTo(at: number): void;
+	/** Anda pela parede. A medida é a largura da tela: 0.5 é meia tela. */
+	scrollBy(screens: number): void;
 }
 
-export function createSession({ rooms }: MuseumContent): MuseumSession {
+export function createSession({
+	rooms,
+	achievements = [],
+}: MuseumContent): MuseumSession {
 	const listeners = new Set<() => void>();
 	const opens = (room: Room) =>
 		room === rooms[0] && Boolean(room.object || room.gallery?.length);
@@ -74,11 +96,23 @@ export function createSession({ rooms }: MuseumContent): MuseumSession {
 		demo: null,
 		seen: opens(rooms[0]) ? [rooms[0].id] : [],
 		selectedId: null,
+		wallAt: 0,
+		wallShare: 1,
+		opened: [],
+		earned: [],
 		actions: {},
 	};
 
 	const set = (patch: Partial<MuseumState>) => {
 		state = { ...state, ...patch };
+		const fresh = achievements.filter(
+			(one) => !state.earned.includes(one.id) && isEarned(one, rooms, state),
+		);
+		if (fresh.length > 0)
+			state = {
+				...state,
+				earned: [...state.earned, ...fresh.map(({ id }) => id)],
+			};
 		for (const listener of listeners) listener();
 	};
 	const index = () => rooms.findIndex((room) => room.id === state.roomId);
@@ -95,6 +129,7 @@ export function createSession({ rooms }: MuseumContent): MuseumSession {
 			opening: opens(room),
 			demo: null,
 			selectedId: null,
+			wallAt: 0,
 		});
 	};
 	const readOn = () => {
@@ -127,6 +162,11 @@ export function createSession({ rooms }: MuseumContent): MuseumSession {
 			...patch,
 		});
 
+	const scrollTo = (at: number) => {
+		const wallAt = Math.min(1, Math.max(0, at));
+		if (canScroll(state) && wallAt !== state.wallAt) set({ wallAt });
+	};
+
 	return {
 		getState: () => state,
 		subscribe(listener) {
@@ -156,12 +196,30 @@ export function createSession({ rooms }: MuseumContent): MuseumSession {
 		},
 		select(itemId) {
 			const known = rooms[index()].gallery?.some((item) => item.id === itemId);
-			if (itemId === null || known) lookAtExhibit({ selectedId: itemId });
+			if (itemId !== null && !known) return;
+			const key = `${state.roomId}/${itemId}`;
+			lookAtExhibit({
+				selectedId: itemId,
+				opened:
+					itemId === null || state.opened.includes(key)
+						? state.opened
+						: [...state.opened, key],
+			});
 		},
 		act() {
 			const { object, gallery } = rooms[index()];
 			if (!object && !gallery?.length) return;
 			lookAtExhibit(object ? { actions: operate() } : {});
+		},
+		fitWall(share) {
+			const wallShare = Math.min(1, share);
+			if (wallShare === state.wallShare) return;
+			set({ wallShare, wallAt: wallShare < 1 ? state.wallAt : 0 });
+		},
+		scrollTo,
+		scrollBy(screens) {
+			const { wallAt, wallShare } = state;
+			scrollTo(wallAt + (screens * wallShare) / (1 - wallShare));
 		},
 	};
 }

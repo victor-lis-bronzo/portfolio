@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	/* config options here */
-	// No custom headers, redirects, or regions in use, so no vercel.json is needed for deploy.
+	// The museum was first released at /museum, before it became the home page.
+	async redirects() {
+		return [{ source: "/museum", destination: "/", permanent: true }];
+	},
 };
 
 export default nextConfig;

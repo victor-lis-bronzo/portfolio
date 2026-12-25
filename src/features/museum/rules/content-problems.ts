@@ -9,7 +9,7 @@ export const MAX_PARAGRAPH = 150;
  * `photos` são os arquivos de public/museum, `siteFiles` os de public.
  */
 export function contentProblems(
-	{ profile, rooms }: MuseumContent,
+	{ profile, rooms, achievements = [] }: MuseumContent,
 	photos: ReadonlySet<string>,
 	siteFiles: ReadonlySet<string>,
 ): string[] {
@@ -175,6 +175,23 @@ export function contentProblems(
 				link(place, event.link);
 			}
 		}
+	}
+
+	unique(
+		"Conquistas",
+		achievements.map(({ id }) => id),
+	);
+	for (const { id, name, item: symbol, when } of achievements) {
+		const where = `Conquista "${title(name, id)}"`;
+		text(where, name);
+		item(where, symbol);
+		if (when.kind === "every-room") continue;
+		const room = rooms.find((other) => other.id === when.room);
+		if (!room) problems.push(`${where}: a sala "${when.room}" não existe.`);
+		else if (when.kind === "actions" && !room.object)
+			problems.push(`${where}: a sala "${when.room}" não tem objeto 3D.`);
+		else if (when.kind === "every-frame" && !room.gallery?.length)
+			problems.push(`${where}: a sala "${when.room}" não tem quadros.`);
 	}
 	return problems;
 }

@@ -179,6 +179,111 @@ describe("sessão", () => {
 	});
 });
 
+describe("parede de quadros", () => {
+	const atWall = (share: number) => {
+		const session = createSession(sample());
+		session.goTo("b");
+		session.act();
+		session.fitWall(share);
+		return session;
+	};
+	const at = (session: MuseumSession) => session.getState().wallAt;
+
+	it("rola pela largura da tela e para nas duas pontas", () => {
+		const session = atWall(0.5);
+		session.scrollBy(0.5);
+		expect(at(session)).toBe(0.5);
+		session.scrollBy(9);
+		expect(at(session)).toBe(1);
+		session.scrollBy(-9);
+		expect(at(session)).toBe(0);
+	});
+
+	it("não rola se cabe na tela, nem com a história ou um quadro à vista", () => {
+		const fits = atWall(1);
+		fits.scrollTo(1);
+		expect(at(fits)).toBe(0);
+		const session = atWall(0.5);
+		session.select("f1");
+		session.scrollTo(1);
+		session.readOn();
+		session.scrollTo(1);
+		expect(at(session)).toBe(0);
+	});
+
+	it("fechar um quadro volta ao mesmo lugar; sair da sala recomeça", () => {
+		const session = atWall(0.5);
+		session.scrollTo(0.7);
+		session.select("f2");
+		session.select(null);
+		expect(at(session)).toBe(0.7);
+		session.next();
+		session.previous();
+		expect(at(session)).toBe(0);
+	});
+});
+
+describe("conquistas", () => {
+	it("cada uma sai uma vez só, na hora certa", () => {
+		const session = createSession({
+			...sample(),
+			achievements: [
+				{
+					id: "all",
+					name: both("a"),
+					item: "book",
+					when: { kind: "every-room" },
+				},
+				{
+					id: "caps",
+					name: both("c"),
+					item: "book",
+					when: { kind: "actions", room: "c", count: 3 },
+				},
+				{
+					id: "frames",
+					name: both("f"),
+					item: "book",
+					when: { kind: "every-frame", room: "b" },
+				},
+			],
+		});
+		const earned = () => session.getState().earned;
+		session.goTo("b");
+		session.select("f1");
+		session.select("f1");
+		expect(earned()).toEqual([]);
+		session.select("f2");
+		expect(earned()).toEqual(["frames"]);
+		session.goTo("c");
+		expect(earned()).toEqual(["frames", "all"]);
+		for (let i = 0; i < 5; i++) session.act();
+		expect(earned()).toEqual(["frames", "all", "caps"]);
+	});
+
+	it("aponta sala que não existe ou que não combina com a regra", () => {
+		const achievement = (kind: "actions" | "every-frame", room: string) => ({
+			id: kind + room,
+			name: both("x"),
+			item: "book",
+			when: { kind, room, count: 1 },
+		});
+		const problems = contentProblems(
+			{
+				...sample(),
+				achievements: [
+					achievement("actions", "z"),
+					achievement("actions", "b"),
+					achievement("every-frame", "a"),
+				],
+			},
+			photos,
+			site,
+		);
+		expect(problems).toHaveLength(3);
+	});
+});
+
 describe("visão da sala", () => {
 	it("mostra texto, estado do objeto e limites no idioma pedido", () => {
 		const content = sample();

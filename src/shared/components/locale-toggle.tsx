@@ -6,11 +6,7 @@ import { useLocaleStore } from "@/shared/state/locale-store";
 
 const OPTIONS: readonly Locale[] = ["en", "pt"];
 
-/**
- * EN/PT switcher. Lives in the app header next to `ModeSwitcher`, so it is
- * reachable from both the immersive route and the recruiter route without
- * inventing a new floating control.
- */
+/** EN/PT switcher of the recruiter page. The museum has its own. */
 export function LocaleToggle({ className = "" }: { className?: string }) {
 	const locale = useLocaleStore((state) => state.locale);
 	const setLocale = useLocaleStore((state) => state.setLocale);

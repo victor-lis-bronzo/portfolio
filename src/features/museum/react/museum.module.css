@@ -195,16 +195,180 @@
 	pointer-events: none;
 }
 
+/*
+ * No lugar do nome da sala, com o mesmo fundo. O trilho é um espaço do
+ * inventário, e a peça que desliza mostra quanto da parede está à vista.
+ */
+.wallScroll {
+	--track: clamp(140px, 34vw, 260px);
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	background: #1d1f21;
+	transform: translateX(-50%);
+}
+
+.wallScroll button {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #fff;
+}
+
+.wallScroll button[aria-disabled="true"] {
+	color: #6f7276;
+	cursor: default;
+}
+
+.wallScroll svg {
+	height: 14px;
+	fill: currentColor;
+	shape-rendering: crispEdges;
+}
+
+.wallScroll :focus-visible {
+	outline-color: #fff;
+	outline-offset: -3px;
+}
+
+.wallScroll input {
+	width: var(--track);
+	height: 36px;
+	margin: 0;
+	appearance: none;
+	background: none;
+	cursor: grab;
+}
+
+.wallScroll input:active {
+	cursor: grabbing;
+}
+
+.wallScroll input::-webkit-slider-runnable-track {
+	height: 16px;
+	border: 2px solid;
+	border-color: #373737 #ffffff #ffffff #373737;
+	background: #8b8b8b;
+}
+
+.wallScroll input::-moz-range-track {
+	box-sizing: border-box;
+	height: 16px;
+	border: 2px solid;
+	border-color: #373737 #ffffff #ffffff #373737;
+	background: #8b8b8b;
+}
+
+.wallScroll input::-webkit-slider-thumb {
+	box-sizing: border-box;
+	width: max(24px, calc(var(--track) * var(--share)));
+	height: 12px;
+	border: 2px solid;
+	border-color: #ffffff #555555 #555555 #ffffff;
+	border-radius: 0;
+	appearance: none;
+	background: #c6c6c6;
+}
+
+.wallScroll input::-moz-range-thumb {
+	box-sizing: border-box;
+	width: max(24px, calc(var(--track) * var(--share)));
+	height: 12px;
+	border: 2px solid;
+	border-color: #ffffff #555555 #555555 #ffffff;
+	border-radius: 0;
+	background: #c6c6c6;
+}
+
+/* O aviso de conquista do jogo: 160 x 32 pixels, no dobro do tamanho. */
 .toast {
 	position: absolute;
-	top: 16px;
-	right: 16px;
-	max-width: 18rem;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	min-width: min(320px, calc(100% - 20px));
+	max-width: calc(100% - 20px);
+	min-height: 64px;
+	padding: 6px 18px 6px 8px;
+	background: #212121;
+	/* Quatro sombras, e não borda: os cantos ficam cortados em um pixel. */
+	box-shadow:
+		0 -4px #555555,
+		0 4px #555555,
+		-4px 0 #555555,
+		4px 0 #555555;
+	color: #fff;
+	font-family: var(--font-museum-pixel), monospace;
+	font-size: 24px;
+	line-height: 1;
+	pointer-events: none;
+	animation: toast 5.6s linear forwards;
+}
+
+@keyframes toast {
+	0%,
+	100% {
+		transform: translateX(calc(100% + 20px));
+	}
+
+	10%,
+	90% {
+		transform: none;
+	}
+}
+
+.toast p {
 	margin: 0;
-	padding: 12px 16px;
-	border: 3px solid var(--wood);
-	background: var(--paper);
-	font-weight: 700;
+}
+
+.toast p > * {
+	display: block;
+	font-weight: 400;
+}
+
+.toast p > span {
+	margin-bottom: 4px;
+	color: #ffff55;
+}
+
+.toast[data-frame="challenge"] p > span {
+	color: #ff88ff;
+}
+
+.emblem {
+	position: relative;
+	flex: none;
+	width: 52px;
+	height: 52px;
+}
+
+.emblem img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	image-rendering: pixelated;
+}
+
+.emblem img + img {
+	inset: 10px;
+	width: 32px;
+	height: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toast {
+		animation: none;
+	}
 }
 
 .controls {
@@ -333,27 +497,6 @@
 .links button[aria-pressed="true"] {
 	color: var(--red);
 	font-weight: 700;
-}
-
-/* Sem espaço sobrando, o aviso final ocupa o lugar do nome da sala. */
-@media (max-width: 1180px), (max-height: 500px) {
-	.toast {
-		top: auto;
-		right: 0;
-		bottom: 8px;
-		left: 0;
-		width: fit-content;
-		max-width: calc(100% - 24px);
-		margin: 0 auto;
-		padding: 4px 12px;
-		border-width: 2px;
-		font-size: 14px;
-		text-align: center;
-	}
-
-	.toast + .place {
-		display: none;
-	}
 }
 
 /* Barra de itens em cima, botões embaixo. */
