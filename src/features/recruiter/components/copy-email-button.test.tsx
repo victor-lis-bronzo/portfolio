@@ -8,7 +8,7 @@ describe("CopyEmailButton", () => {
 		const user = userEvent.setup();
 		const writeTextSpy = vi.spyOn(navigator.clipboard, "writeText");
 
-		render(<CopyEmailButton email="test@example.com" />);
+		render(<CopyEmailButton email="test@example.com" locale="en" />);
 
 		await user.click(screen.getByRole("button", { name: /copy e-mail/i }));
 

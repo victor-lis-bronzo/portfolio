@@ -15,10 +15,16 @@ export type ItemName = string;
 export interface Profile {
 	name: string;
 	role: Localized;
+	/** Só o cargo, para os buscadores. */
+	jobTitle: Localized;
 	photo?: PhotoPath;
 	cv: string;
 	github: string;
 	linkedin: string;
+	/** Outros perfis públicos seus, como o dev.to. */
+	elsewhere?: string[];
+	/** Quando o conteúdo mudou pela última vez, em AAAA-MM-DD. */
+	updatedAt: string;
 }
 
 /** O que pode ser pendurado numa parede. Um projeto é um destes. */
@@ -67,6 +73,8 @@ export interface CareerStep {
 	role: Localized;
 	date: Localized;
 	item: ItemName;
+	/** Só para escola: já concluída ou em andamento. */
+	school?: "done" | "attending";
 	/** Moldura: "goal" é o emprego atual, "challenge" é especial. */
 	frame?: EmblemFrame;
 }

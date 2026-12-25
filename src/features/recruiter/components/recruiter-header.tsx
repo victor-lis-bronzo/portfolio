@@ -1,13 +1,10 @@
-"use client";
-
-import Link from "next/link";
 import { profile } from "@/core/data/profile";
-import { LocaleToggle } from "@/shared/components/locale-toggle";
-import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import { ROUTES } from "@/shared/i18n/routes";
+import type { Locale } from "@/shared/i18n/types";
+import { UI_STRINGS } from "@/shared/i18n/ui-strings";
+import { LocaleLinks } from "./locale-links";
 
-export function RecruiterHeader() {
-	const ui = useUiStrings();
-
+export function RecruiterHeader({ locale }: { locale: Locale }) {
 	return (
 		<header className="sticky top-0 z-40 h-(--app-header-height) border-b bg-background px-safe pt-safe">
 			<div className="flex h-full w-full items-center justify-between gap-2 px-3 sm:px-4">
@@ -15,13 +12,15 @@ export function RecruiterHeader() {
 					{profile.name}
 				</span>
 				<div className="flex shrink-0 items-center gap-4">
-					<Link
-						href="/"
+					{/* <a>, e não Link: o museu muda o endereço e o idioma da página por
+					    conta própria, e o "voltar" do navegador precisa recarregá-la. */}
+					<a
+						href={ROUTES.home[locale]}
 						className="font-medium text-sm underline underline-offset-4"
 					>
-						{ui.openMuseum}
-					</Link>
-					<LocaleToggle />
+						{UI_STRINGS[locale].openMuseum}
+					</a>
+					<LocaleLinks locale={locale} />
 				</div>
 			</div>
 		</header>

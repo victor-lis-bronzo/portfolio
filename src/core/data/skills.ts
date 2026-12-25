@@ -17,7 +17,11 @@ export const skills: Skill[] = [
 	{ id: "fastify", name: "Fastify", category: "backend" },
 	{ id: "clean-architecture", name: "Clean Architecture", category: "backend" },
 	{ id: "solid", name: "S.O.L.I.D.", category: "backend" },
-	{ id: "rest-apis", name: "APIs REST", category: "backend" },
+	{
+		id: "rest-apis",
+		name: { en: "REST APIs", pt: "APIs REST" },
+		category: "backend",
+	},
 
 	{ id: "postgresql", name: "PostgreSQL", category: "database" },
 	{ id: "prisma", name: "Prisma ORM", category: "database" },
@@ -29,7 +33,15 @@ export const skills: Skill[] = [
 	{ id: "nginx", name: "Nginx", category: "devops" },
 	{ id: "turborepo", name: "Turborepo", category: "devops" },
 
-	{ id: "iot", name: "Internet das Coisas", category: "iot" },
-	{ id: "embedded-systems", name: "Sistemas Embarcados", category: "iot" },
+	{
+		id: "iot",
+		name: { en: "Internet of Things", pt: "Internet das Coisas" },
+		category: "iot",
+	},
+	{
+		id: "embedded-systems",
+		name: { en: "Embedded systems", pt: "Sistemas embarcados" },
+		category: "iot",
+	},
 	{ id: "esp32", name: "ESP32", category: "iot" },
 ];

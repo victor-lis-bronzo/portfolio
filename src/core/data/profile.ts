@@ -9,6 +9,8 @@ export interface Profile {
 	githubHref: string;
 	linkedinHref: string;
 	cvHref: string;
+	photoHref?: string;
+	elsewhere: string[];
 	location?: Localized;
 }
 
@@ -36,5 +38,7 @@ export const profile: Profile = {
 	githubHref: owner.github,
 	linkedinHref: owner.linkedin,
 	cvHref: owner.cv,
+	photoHref: owner.photo && `/museum/${owner.photo}`,
+	elsewhere: owner.elsewhere ?? [],
 	location: { en: "Atibaia, São Paulo — Brazil", pt: "Atibaia, SP" },
 };

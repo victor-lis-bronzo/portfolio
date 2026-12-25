@@ -1,12 +1,12 @@
-"use client";
-
 import type { Skill, SkillCategory } from "@/core/entities";
+import { localName } from "@/features/site/text-content";
 import { Badge } from "@/shared/components/ui/badge";
-import type { UiStrings } from "@/shared/i18n/ui-strings";
-import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import type { Locale } from "@/shared/i18n/types";
+import { UI_STRINGS, type UiStrings } from "@/shared/i18n/ui-strings";
 
 interface SkillBadgeListProps {
 	skills: Skill[];
+	locale: Locale;
 }
 
 const CATEGORY_LABEL_KEYS = {
@@ -28,8 +28,8 @@ function groupByCategory(skills: Skill[]) {
 	return groups;
 }
 
-export function SkillBadgeList({ skills }: SkillBadgeListProps) {
-	const ui = useUiStrings();
+export function SkillBadgeList({ skills, locale }: SkillBadgeListProps) {
+	const ui = UI_STRINGS[locale];
 	const groups = groupByCategory(skills);
 
 	return (
@@ -46,7 +46,9 @@ export function SkillBadgeList({ skills }: SkillBadgeListProps) {
 						<ul className="mt-2 flex flex-wrap gap-2">
 							{categorySkills.map((skill) => (
 								<li key={skill.id}>
-									<Badge variant="secondary">{skill.name}</Badge>
+									<Badge variant="secondary">
+										{localName(skill.name, locale)}
+									</Badge>
 								</li>
 							))}
 						</ul>

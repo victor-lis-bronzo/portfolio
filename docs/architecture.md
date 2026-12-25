@@ -1,6 +1,11 @@
 # Arquitetura
 
-O site tem duas páginas: o museu 3D em `/` e a página do recrutador em `/recruiter`. As duas são estáticas, geradas no build.
+O site tem duas páginas, cada uma com um endereço por idioma. Todas são estáticas, geradas no build.
+
+| | Inglês | Português |
+|---|---|---|
+| Museu 3D | `/` | `/pt` |
+| Versão em texto | `/recruiter` | `/pt/recruiter` |
 
 ```
 src/
@@ -13,9 +18,10 @@ src/
 │   │   ├── objects/    # Um arquivo por objeto 3D
 │   │   ├── engine/     # Salas, câmera, ponteiro e desenho com Three.js
 │   │   └── react/      # Botões, barra de itens, textos e avisos
-│   └── recruiter/      # Componentes da página do recrutador
-├── core/               # Dados e tipos da página do recrutador
-├── shared/             # Idioma, componentes e utilitários
+│   ├── recruiter/      # Componentes da versão em texto
+│   └── site/           # Títulos, dados estruturados e o conteúdo que os buscadores leem
+├── core/               # Dados detalhados da versão em texto
+├── shared/             # Endereços, idioma, componentes e utilitários
 └── app/                # Rotas
 ```
 
@@ -27,10 +33,17 @@ src/
 - **Conquistas:** ficam em `content/achievements.ts`. A sessão confere as regras a cada mudança e cada uma sai uma vez por visita.
 - **Desempenho:** o Three.js só baixa no navegador, depois do texto, e a cena só é redesenhada quando algo muda.
 
-## Página do recrutador
+## Versão em texto
 
-É simples de propósito, para leitura rápida, buscadores e sistemas de triagem de currículo. Nome, cargo e links vêm de `content/profile.ts`. Resumo, projetos detalhados, habilidades e artigos ficam em `core/data/`.
+Mostra tudo do museu em uma página comum: história, projetos, artigos, posts e eventos. `features/site/text-content.ts` junta os projetos e artigos detalhados de `core/data/` com o que está em `content/` e ainda não aparece lá. Quem acrescenta um post em `content/posts.ts` já o coloca nesta página.
+
+## Buscadores
+
+- **Endereços:** `shared/i18n/routes.ts` é a única lista de páginas. O sitemap, os links entre idiomas e os endereços canônicos saem dela.
+- **Dados estruturados:** `features/site/structured-data.ts` descreve a pessoa em schema.org, com o mesmo `@id` em todas as páginas, os perfis de `content/profile.ts` e os trabalhos. Só entra o que está visível no site.
+- **Data:** `updatedAt`, em `content/profile.ts`, vira o `lastmod` do sitemap.
+- **Search Console:** a variável `GOOGLE_SITE_VERIFICATION` põe no site o código de verificação do Google.
 
 ## Idioma
 
-O servidor sempre gera a página em inglês. O idioma escolhido fica no `localStorage` e entra depois de a página carregar, para o HTML do servidor e o do navegador baterem.
+O idioma vem do endereço, então o servidor já entrega o texto certo. No museu, a troca muda o texto e o endereço sem recarregar, para a pessoa continuar na mesma sala. A escolha fica no `localStorage`, e quem escolheu português é levado a `/pt` ao abrir a raiz.

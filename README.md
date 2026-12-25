@@ -21,6 +21,7 @@ It runs without any configuration. To change the settings, copy `.env.example` t
 
 | Variable | Use |
 | --- | --- |
+| `GOOGLE_SITE_VERIFICATION` | Optional: the Google Search Console code that proves the site is yours |
 | `NEXT_PUBLIC_SITE_URL` | Public address of the site, for the sitemap and metadata. Set it before building for production; the default is `http://localhost:3000` |
 
 Other commands:
@@ -40,7 +41,8 @@ A single Next.js application (App Router).
 - `src/content/`: everything I edit in the museum: projects, posts, events, career, room stories and achievements. No 3D or interface code. The guide is in [`src/content/README.md`](src/content/README.md), in Portuguese.
 - `src/features/museum/`: the museum, in layers: rules, theme, 3D objects, engine (Three.js) and React shell. A test enforces which layer may import which.
 - `src/features/recruiter/` and `src/core/`: the recruiter page and its data.
+- `src/features/site/`: titles, structured data and the content search engines read.
 - `src/shared/`: interface components, languages and utilities.
-- `src/app/`: the routes, `/` and `/recruiter`.
+- `src/app/`: the routes. Each page has one address per language: `/` and `/pt`, `/recruiter` and `/pt/recruiter`.
 
 The reasons behind the design are in [`docs/architecture.md`](docs/architecture.md) and [`docs/decisions.md`](docs/decisions.md), in Portuguese.

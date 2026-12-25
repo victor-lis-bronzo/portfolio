@@ -1,49 +1,41 @@
-"use client";
-
 import type { Profile } from "@/core/data/profile";
-import { CopyEmailButton } from "@/features/recruiter/components/copy-email-button";
-import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import type { Locale } from "@/shared/i18n/types";
+import { UI_STRINGS } from "@/shared/i18n/ui-strings";
+import { CopyEmailButton } from "./copy-email-button";
+import { linkStyle, Section } from "./section";
 
-interface QuickActionsProps {
+export function QuickActions({
+	profile,
+	locale,
+}: {
 	profile: Profile;
-}
-
-export function QuickActions({ profile }: QuickActionsProps) {
-	const ui = useUiStrings();
+	locale: Locale;
+}) {
+	const ui = UI_STRINGS[locale];
+	const links = [
+		{ href: `mailto:${profile.email}`, label: profile.email },
+		{ href: profile.githubHref, label: "GitHub" },
+		{ href: profile.linkedinHref, label: "LinkedIn" },
+		...profile.elsewhere.map((href) => ({
+			href,
+			label: new URL(href).hostname.replace(/^www\./, ""),
+		})),
+	];
 
 	return (
-		<section aria-labelledby="contato" className="mx-auto max-w-3xl px-6 py-10">
-			<h2 id="contato" className="text-2xl font-semibold tracking-tight">
-				{ui.sectionContact}
-			</h2>
-			<div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-				<a
-					href={profile.cvHref}
-					download
-					className="font-medium text-primary underline-offset-4 hover:underline"
-				>
+		<Section id="contact" title={ui.sectionContact}>
+			<div className="flex flex-wrap items-center gap-4 text-sm">
+				<a href={profile.cvHref} download className={linkStyle}>
 					{ui.downloadCv}
 				</a>
-				<a
-					href={`mailto:${profile.email}`}
-					className="font-medium text-primary underline-offset-4 hover:underline"
-				>
-					{profile.email}
-				</a>
-				<a
-					href={profile.githubHref}
-					className="font-medium text-primary underline-offset-4 hover:underline"
-				>
-					GitHub
-				</a>
-				<a
-					href={profile.linkedinHref}
-					className="font-medium text-primary underline-offset-4 hover:underline"
-				>
-					LinkedIn
-				</a>
-				<CopyEmailButton email={profile.email} />
+				{links.map(({ href, label }) => (
+					// rel="me": este perfil e este site são da mesma pessoa.
+					<a key={href} href={href} rel="me" className={linkStyle}>
+						{label}
+					</a>
+				))}
+				<CopyEmailButton email={profile.email} locale={locale} />
 			</div>
-		</section>
+		</Section>
 	);
 }

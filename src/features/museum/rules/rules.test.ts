@@ -26,9 +26,11 @@ const sample = (): MuseumContent => ({
 	profile: {
 		name: "Ana",
 		role: both("cargo"),
+		jobTitle: both("cargo"),
 		cv: "/cv.pdf",
 		github: "https://example.com/g",
 		linkedin: "https://example.com/l",
+		updatedAt: "2026-01-31",
 	},
 	rooms: [
 		room("a", {

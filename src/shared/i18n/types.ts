@@ -1,6 +1,6 @@
 /**
- * The two languages the whole site is authored in. English is the default and
- * the one server-rendered metadata is built from (see `app/recruiter/page.tsx`).
+ * The two languages the whole site is authored in. Each one has
+ * its own addresses, listed in `routes.ts`.
  */
 export type Locale = "en" | "pt";
 

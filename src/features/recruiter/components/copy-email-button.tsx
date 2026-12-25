@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import { Button } from "@/shared/components/ui/button";
-import { useUiStrings } from "@/shared/i18n/use-ui-strings";
+import type { Locale } from "@/shared/i18n/types";
+import { UI_STRINGS } from "@/shared/i18n/ui-strings";
 
 interface CopyEmailButtonProps {
 	email: string;
+	locale: Locale;
 }
 
-export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+export function CopyEmailButton({ email, locale }: CopyEmailButtonProps) {
 	const [copied, setCopied] = useState(false);
-	const ui = useUiStrings();
+	const ui = UI_STRINGS[locale];
 
 	async function handleCopy() {
 		try {

@@ -8,8 +8,8 @@ import {
 	useSyncExternalStore,
 } from "react";
 import { museum } from "@/content";
-import { LOCALES } from "@/shared/i18n/types";
-import { useLocaleStore } from "@/shared/state/locale-store";
+import { HTML_LANG, ROUTES } from "@/shared/i18n/routes";
+import { LOCALES, type Locale, type Localized } from "@/shared/i18n/types";
 import type { MuseumHandle } from "../engine";
 import { describeRoom } from "../rules/room-view";
 import { canScroll, createSession } from "../rules/session";
@@ -17,6 +17,7 @@ import { minecraft } from "../theme/minecraft";
 import { AchievementToast } from "./achievement-toast";
 import styles from "./museum.module.css";
 import { openLabel, strings } from "./strings";
+import { useMuseumLocale } from "./use-museum-locale";
 import { WallScroll } from "./wall-scroll";
 
 const DOUBLE_CLICK_MS = 400;
@@ -24,16 +25,23 @@ const DOUBLE_CLICK_MS = 400;
 const publicUrl = (path: string) => `/museum/${path}`;
 
 export interface MuseumProps {
+	/** O idioma do endereço aberto. */
+	initialLocale?: Locale;
+	/** Título da aba em cada idioma. */
+	titles?: Localized;
 	/** Transforma "items/redstone.png" no endereço da imagem. */
 	assetUrl?: (path: string) => string;
 }
 
-export function Museum({ assetUrl = publicUrl }: MuseumProps) {
+export function Museum({
+	initialLocale = "en",
+	titles,
+	assetUrl = publicUrl,
+}: MuseumProps) {
 	const stage = useRef<HTMLDivElement>(null);
 	const handle = useRef<MuseumHandle | null>(null);
 	const [view3d, setView3d] = useState<"loading" | "ready" | "off">("loading");
-	const locale = useLocaleStore((state) => state.locale);
-	const setLocale = useLocaleStore((state) => state.setLocale);
+	const [locale, setLocale] = useMuseumLocale(initialLocale, titles);
 	const localeRef = useRef(locale);
 	// useMemo, e não useState: ao editar o conteúdo com o site aberto, recomeça.
 	const session = useMemo(() => createSession(museum), []);
@@ -143,14 +151,21 @@ export function Museum({ assetUrl = publicUrl }: MuseumProps) {
 				</nav>
 				<fieldset aria-label={strings.language[locale]}>
 					{LOCALES.map((option) => (
-						<button
+						// Link de verdade, para os buscadores acharem o outro idioma.
+						// O clique troca na hora, sem perder a sala.
+						<a
 							key={option}
-							type="button"
-							aria-pressed={option === locale}
-							onClick={() => setLocale(option)}
+							href={ROUTES.home[option]}
+							hrefLang={HTML_LANG[option]}
+							aria-current={option === locale ? "true" : undefined}
+							onClick={(event) => {
+								if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+								event.preventDefault();
+								setLocale(option);
+							}}
 						>
 							{option.toUpperCase()}
-						</button>
+						</a>
 					))}
 				</fieldset>
 			</header>
@@ -250,7 +265,11 @@ export function Museum({ assetUrl = publicUrl }: MuseumProps) {
 				<ul ref={list} className={styles.links}>
 					{room.links.map(({ label, href }) => (
 						<li key={href}>
-							<a href={href} target="_blank" rel="noreferrer">
+							<a
+								href={href === ROUTES.text.en ? ROUTES.text[locale] : href}
+								target="_blank"
+								rel="noreferrer"
+							>
 								{label}
 							</a>
 						</li>

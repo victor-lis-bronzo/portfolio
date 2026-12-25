@@ -63,10 +63,19 @@ export function contentProblems(
 	};
 
 	text("Perfil, cargo", profile.role);
+	text("Perfil, jobTitle", profile.jobTitle);
 	photo("Perfil", profile.photo);
 	link("Perfil, currículo", profile.cv);
 	link("Perfil, GitHub", profile.github);
 	link("Perfil, LinkedIn", profile.linkedin);
+	for (const other of profile.elsewhere ?? []) link("Perfil, outros", other);
+	if (
+		!/^\d{4}-\d{2}-\d{2}$/.test(profile.updatedAt) ||
+		Number.isNaN(Date.parse(profile.updatedAt))
+	)
+		problems.push(
+			`Perfil, updatedAt: "${profile.updatedAt}" não é uma data. Use ano-mês-dia, como 2026-12-25.`,
+		);
 
 	if (rooms.length === 0)
 		problems.push("O museu precisa de ao menos uma sala.");

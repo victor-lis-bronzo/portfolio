@@ -14,8 +14,8 @@ export const research: Room = {
 			en: "I built a lab that attacks two identical brokers. One is open, the other requires a certificate from every device.",
 		},
 		{
-			pt: "Os números na tela são dos testes que validaram o laboratório. A análise final da pesquisa ainda está em andamento.",
-			en: "The numbers on the screen come from the tests that validated the lab. The final analysis is still in progress.",
+			pt: "Os números do laboratório são dos testes que o validaram. A análise final da pesquisa ainda está em andamento.",
+			en: "The lab numbers come from the tests that validated it. The final analysis is still in progress.",
 		},
 	],
 	links: [
