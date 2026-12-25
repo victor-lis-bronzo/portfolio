@@ -15,6 +15,9 @@ export function AppChrome({ children }: AppChromeProps) {
 	const pathname = usePathname();
 	const isRecruiter = pathname === "/recruiter";
 
+	// O museu tem cabeçalho e controles próprios.
+	if (pathname === "/museum") return <main>{children}</main>;
+
 	if (isRecruiter) {
 		return (
 			<div className="flex min-h-dvh w-full flex-col">
