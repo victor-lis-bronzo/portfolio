@@ -6,7 +6,7 @@
 
 My personal portfolio, in two versions of the same content. The immersive mode is a 3D studio where a narrator tells my story in chapters. The recruiter view is a simple page, easy to scan and good for search engines and résumé (ATS) software. Both are in English and Portuguese.
 
-There is no public demo at the moment. To see it, run it on your computer.
+**[Open the live site](https://victorlisbronzo.vercel.app)**
 
 ## Running it
 
